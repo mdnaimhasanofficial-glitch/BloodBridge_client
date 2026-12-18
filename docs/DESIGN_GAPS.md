@@ -171,6 +171,23 @@ decision. G-numbers follow
   other failures (403 blocked, network) use the banner. Success shows a
   toast then routes to My Donation Requests.
 
+## Edit Donation Request (screen 10) notes
+
+- Create and Edit share one `DonationRequestForm` — the exports are the
+  same three sections with prefilled values and a different submit label.
+- The export's subtitle hardcodes "Request #BB-2048"; the page composes
+  the real reference from the `_id` suffix (same rule as the details page).
+- The export only shows the pending-state form. Because the API 409s edits
+  once a request is accepted (Q4), loading a non-pending request renders a
+  locked notice ("This request can no longer be edited" + status-specific
+  reason + View Details / Back to My Requests) instead of the form; a 409
+  that arrives mid-submit toasts, reloads, and lands on the same notice.
+- Build note: this is the first dynamic `/dashboard/*` route, so the
+  dashboard layout now wraps guard + shell in `<Suspense>` (URL-data hooks
+  can't resolve while prerendering a dynamic route — Next instant-navigation
+  rule). Static dashboard pages are unaffected (their hooks resolve at
+  build); the route ships as Partial Prerender like the public details page.
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
