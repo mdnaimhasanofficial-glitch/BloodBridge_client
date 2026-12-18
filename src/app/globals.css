@@ -66,6 +66,23 @@
     @apply border-border outline-ring/50;
   }
 
+  /* Material Symbols sizing from the design export */
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
   html {
     height: 100%;
   }

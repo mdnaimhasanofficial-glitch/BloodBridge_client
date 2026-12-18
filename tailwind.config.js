@@ -49,10 +49,13 @@ module.exports = {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
         heading: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
         // Design-export aliases so markup like `font-headline` / `font-body` /
-        // `font-label` from code.html works as-is (headline+label = Jakarta,
-        // body = Inter).
+        // `font-label` from code.html works as-is (display/headline/title/stat
+        // = Jakarta; body/label = Inter — per the export's tailwind config).
+        display: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
         headline: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
-        label: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        title: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        stat: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        label: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
         body: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
       },
       fontSize: {
@@ -94,9 +97,11 @@ module.exports = {
       },
       transitionDuration: {
         "state-change": "150ms",
+        "surface-enter": "240ms",
       },
       transitionTimingFunction: {
-        "state-change": "cubic-bezier(0.2, 0, 0, 1)",
+        "state-change": "ease-out",
+        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
       },
       keyframes: {
         "surface-enter": {
