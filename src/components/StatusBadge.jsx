@@ -13,7 +13,7 @@ const STYLES = {
   blocked: { label: "Blocked", className: "bg-danger-container text-on-danger-container" },
 };
 
-export default function StatusBadge({ status }) {
+export default function StatusBadge({ status, label }) {
   const style = STYLES[status];
   if (!style) return null;
 
@@ -21,7 +21,7 @@ export default function StatusBadge({ status }) {
     <span
       className={`inline-flex items-center rounded-full px-3 py-1 text-label-md font-semibold ${style.className}`}
     >
-      {style.label}
+      {label || style.label}
     </span>
   );
 }

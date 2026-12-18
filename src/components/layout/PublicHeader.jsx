@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import { useAuth } from "@/context/AuthContext";
 import Logo from "@/components/Logo";
@@ -25,6 +25,53 @@ const LINKS = [
 ];
 
 /**
+ * Active-link plumbing (Next instant-navigation rule): a dynamic route's URL
+ * is unknown while the static shell is prerendered, so the usePathname read
+ * lives in LiveNavLinkItems behind a Suspense boundary. The fallback renders
+ * the exact same links with inactive styling — deterministic, no markup
+ * duplication; on static routes the shell already includes the active state.
+ */
+function NavLinkItems({
+  links,
+  pathname,
+  onClick,
+  itemClassName,
+  activeClassName,
+  inactiveClassName,
+}) {
+  return links.map((link) => {
+    const isActive =
+      pathname != null &&
+      (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href));
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        onClick={onClick}
+        className={`${itemClassName} ${
+          isActive ? activeClassName : inactiveClassName
+        }`}
+      >
+        {link.label}
+      </Link>
+    );
+  });
+}
+
+function LiveNavLinkItems(props) {
+  const pathname = usePathname();
+  return <NavLinkItems {...props} pathname={pathname} />;
+}
+
+function NavLinkGroup(props) {
+  return (
+    <Suspense fallback={<NavLinkItems {...props} pathname={null} />}>
+      <LiveNavLinkItems {...props} />
+    </Suspense>
+  );
+}
+
+/**
  * Sticky public header. Two states:
  *  - logged out: the exact markup of the homepage design export
  *  - logged in: design-consistent composition (gap G2) — adds the Funding
@@ -33,14 +80,10 @@ const LINKS = [
  */
 export default function PublicHeader() {
   const { user, signOut } = useAuth();
-  const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = user ? [...LINKS, { href: "/funding", label: "Funding" }] : [...LINKS, { href: "/login", label: "Login" }];
-
-  const isActive = (href) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const handleSignOut = async () => {
     await signOut();
@@ -69,19 +112,12 @@ export default function PublicHeader() {
 
         {/* Desktop nav */}
         <nav aria-label="Primary" className="hidden items-center gap-gutter-xl lg:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`font-label text-label-lg transition-colors duration-state-change ease-state-change ${
-                isActive(link.href)
-                  ? "border-b-2 border-primary py-1 text-primary"
-                  : "py-1 text-secondary-text hover:text-on-surface"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          <NavLinkGroup
+            links={links}
+            itemClassName="font-label text-label-lg transition-colors duration-state-change ease-state-change"
+            activeClassName="border-b-2 border-primary py-1 text-primary"
+            inactiveClassName="py-1 text-secondary-text hover:text-on-surface"
+          />
         </nav>
 
         <div className="flex items-center gap-gutter-sm">
@@ -172,18 +208,13 @@ export default function PublicHeader() {
       {/* Mobile nav drawer */}
       {menuOpen && (
         <div className="flex flex-col gap-gutter-sm border-t border-outline bg-surface px-gutter-md py-gutter-md lg:hidden">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className={`py-2 font-label text-label-lg ${
-                isActive(link.href) ? "text-primary" : "text-on-surface"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+          <NavLinkGroup
+            links={links}
+            onClick={() => setMenuOpen(false)}
+            itemClassName="py-2 font-label text-label-lg"
+            activeClassName="text-primary"
+            inactiveClassName="text-on-surface"
+          />
           {user && (
             <>
               <Link

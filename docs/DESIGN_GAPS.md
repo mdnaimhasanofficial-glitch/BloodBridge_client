@@ -90,6 +90,23 @@ decision. G-numbers follow
   the public endpoint deliberately omits `hospitalName`, so guests see
   date/time only (row hidden, not faked).
 
+## Request details page (screen 6) notes
+
+- **Private page** (assignment §7): wrapped in `PrivateRoute` inside the
+  public chrome — guests bounce to `/login?next=…` and return after sign-in.
+- **Data-only adaptations** (fields the schema never stores):
+  recipient age ("Age 34"), requester phone number, and the
+  "Family Coordinator" relationship label are dropped — rows are not faked.
+  `Request #BB-xxxx` is composed from the real `_id` suffix (design shows a
+  reference number with no API counterpart).
+- **Own-request state:** the backend 403s self-accept, so the Donate button
+  is replaced with a composed "You created this request" note (no exported
+  frame — tokens only).
+- **Confirmed banner** shows only when the current user is the assigned
+  donor (or just confirmed); other viewers rely on the status pill.
+- Status pill uses the shared `StatusBadge` with the export's label
+  "Pending Match" while pending (label prop override).
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
