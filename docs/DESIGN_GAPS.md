@@ -107,6 +107,37 @@ decision. G-numbers follow
 - Status pill uses the shared `StatusBadge` with the export's label
   "Pending Match" while pending (label prop override).
 
+## Dashboard homes (screens 7–9) notes
+
+- **Donor home:** the export's "Preview Empty State" button is a design
+  demo toggle — not shipped. Per the assignment (§4.1) the whole Recent
+  Donation Requests section is **hidden** when the donor has no requests,
+  so the export's empty-state card never renders.
+- **Edit button only on pending rows.** The export shows Edit on completed
+  rows too, but the API 409s edits after acceptance (OPEN_QUESTIONS Q4) —
+  a button that always fails is worse than a hidden one.
+- **Stat cards** use the real `GET /dashboard/stats` values; the design's
+  sub-lines ("+4.8% this month", "312 verified contributors",
+  "128 currently pending") have no API counterpart and are dropped rather
+  than faked. "Total Donors" label kept — the assignment words the card
+  "total user(Donors)".
+- **Weekly analytics chart = design content.** No analytics endpoint exists
+  in the contract, so the Nov–Dec series ships exactly as exported (same
+  rationale as the homepage impact stats). Fabricated count tooltips from
+  the export were dropped; only the exported bar heights remain.
+- **Per-role exports followed:** the admin export has Recent Requests +
+  Recent Users cards, the volunteer export has neither (though the
+  assignment calls the volunteer home "the same page") — each export is
+  built as drawn. Recent Users is admin-only anyway (`GET /users` scope).
+- **Recent Users pill:** status first (Blocked), then role pill for
+  volunteer/admin in the export's tertiary container (only a "Volunteer"
+  sample exists in the export; "Admin" composes the same style).
+- **Topbar home titles** are role-specific per export: "Admin Overview",
+  "Volunteer Overview", "Dashboard Home" (donor).
+- **"View All My Requests"** sits in the card header (export placement)
+  rather than below the table as the assignment words it — same link,
+  design's position.
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,

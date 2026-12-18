@@ -44,6 +44,13 @@ const TITLES = [
   ["/dashboard", "Dashboard Home"],
 ];
 
+/** Home topbar title per role (each dashboard export names it differently). */
+const HOME_TITLES = {
+  admin: "Admin Overview",
+  volunteer: "Volunteer Overview",
+  donor: "Dashboard Home",
+};
+
 export default function DashboardShell({ children }) {
   const { user, signOut } = useAuth();
   const pathname = usePathname();
@@ -52,7 +59,9 @@ export default function DashboardShell({ children }) {
 
   const navItems = NAV[user?.role] || NAV.donor;
   const title =
-    TITLES.find(([prefix]) => pathname.startsWith(prefix))?.[1] || "Dashboard";
+    pathname === "/dashboard"
+      ? HOME_TITLES[user?.role] || "Dashboard Home"
+      : TITLES.find(([prefix]) => pathname.startsWith(prefix))?.[1] || "Dashboard";
 
   const isActive = (href) =>
     href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
