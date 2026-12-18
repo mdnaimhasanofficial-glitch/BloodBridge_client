@@ -54,8 +54,25 @@ decision. G-numbers follow
   the login export shows no chrome at all (standalone split screen) — the
   shared shell is used on both for consistency (recorded deviation). The
   login split-screen itself is kept 1:1 inside that shell.
-- **Districts/upazilas** come from the register export's `upazilaMap`
-  (5 districts, static reference data — no backend endpoint exists).
+- **Districts/upazilas:** the exports showed 5 sample districts and city
+  thanas (Dhanmondi, Mirpur…) as the "upazila" options — not functional for
+  the other 59 districts. Replaced with the assignment's own resource
+  (line 271: nuhil/bangladesh-geocode, MIT): **64 districts / 495 official
+  BBS upazilas** in `src/lib/bangladesh.js`. Same selects, same design —
+  only the option lists are complete.
+
+## Search page (screen 3) notes
+
+- **Donor cards never show contact details.** The export's cards listed
+  phone/email, but `GET /users/search` deliberately exposes only
+  `id, name, image, bloodGroup, district, upazila` (BUSINESS_LOGIC.md —
+  public privacy rule). The two info rows were adapted to truthful content
+  ("Active verified network donor" + location) using the same tokens.
+- **"Contact Donor" → `/#contact`** (the coordinator contact desk). There is
+  no donor-contact endpoint; the export itself uses the wording "Contact via
+  Coordinator Desk". Label kept from the export.
+- Error frame for the search call uses the shared `ErrorState` (G9) — the
+  export has no error state for this screen.
 
 ## Known data-source states (frontend-first build)
 
