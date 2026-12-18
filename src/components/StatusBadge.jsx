@@ -5,12 +5,12 @@
  */
 
 const STYLES = {
-  pending: { label: "Pending", className: "bg-warning-container text-warning-on-container" },
-  inprogress: { label: "In Progress", className: "bg-info-container text-info-on-container" },
-  done: { label: "Done", className: "bg-success-container text-success-on-container" },
-  canceled: { label: "Canceled", className: "bg-danger-container text-danger-on-container" },
-  active: { label: "Active", className: "bg-success-container text-success-on-container" },
-  blocked: { label: "Blocked", className: "bg-danger-container text-danger-on-container" },
+  pending: { label: "Pending", className: "bg-warning-container text-on-warning-container" },
+  inprogress: { label: "In Progress", className: "bg-info-container text-on-info-container" },
+  done: { label: "Done", className: "bg-success-container text-on-success-container" },
+  canceled: { label: "Canceled", className: "bg-danger-container text-on-danger-container" },
+  active: { label: "Active", className: "bg-success-container text-on-success-container" },
+  blocked: { label: "Blocked", className: "bg-danger-container text-on-danger-container" },
 };
 
 export default function StatusBadge({ status }) {

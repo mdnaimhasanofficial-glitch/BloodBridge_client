@@ -21,8 +21,8 @@
   --popover-foreground: #252b32;
   --primary: #8f2635; /* burgundy */
   --primary-foreground: #ffffff;
-  --secondary: #f3efe8; /* soft warm fill */
-  --secondary-foreground: #252b32;
+  --secondary: #f07868; /* coral */
+  --secondary-foreground: #410000;
   --muted: #f3efe8;
   --muted-foreground: #5c6066; /* secondary text */
   --accent: #ffedec; /* primary-container pink */
@@ -44,21 +44,34 @@
   --sidebar-border: #eae4dd;
   --sidebar-ring: #8f2635;
 
-  /* design tokens (direct references) */
+  /* design tokens (direct references — exact export names) */
+  --on-primary: #ffffff;
   --primary-container: #ffedec;
   --on-primary-container: #66031b;
-  --secondary-coral: #f07868;
+  --on-secondary: #410000;
+  --secondary-container: #ffedea;
+  --on-secondary-container: #630f09;
   --tertiary: #176b68;
+  --on-tertiary: #ffffff;
   --tertiary-container: #e6f4f3;
+  --on-tertiary-container: #003735;
   --surface-ivory: #faf7f2;
   --surface-container: #f3efe8;
   --secondary-text: #5c6066;
   --outline: #eae4dd;
   --outline-strong: #d5ccc2;
   --success: #23845b;
+  --success-container: #e8f5ee;
+  --on-success-container: #134e35;
   --warning: #d99a32;
+  --warning-container: #fdf5e6;
+  --on-warning-container: #6b4708;
   --danger: #c53c4c;
+  --danger-container: #fdecee;
+  --on-danger-container: #7a1824;
   --info: #3978b8;
+  --info-container: #ebf3fa;
+  --on-info-container: #19436e;
 }
 
 @layer base {

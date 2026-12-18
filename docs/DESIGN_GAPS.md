@@ -31,6 +31,24 @@ decision. G-numbers follow
 | `/funding/success` and `/funding/cancel` pages | Stripe Checkout `success_url`/`cancel_url` targets (PAYMENT_STRIPE.md). Message-only pages; not in the export. |
 | Blocked-account and Access-Denied screens (in `PrivateRoute`) | Backend-driven states (`status: blocked`, role gate) have no exported frame. Simple centered card using existing tokens. |
 | Logged-in mobile drawer in the public header | G2 has no mobile frame; drawer reuses the exported mobile-drawer markup. |
+| Error bubble style in the chatbot panel | Export only shows success replies; failures use the `danger-container` token pair (G9). |
+
+## Homepage (screen 1) notes
+
+- **Chatbot is suggestion-driven** — the export panel has 4 question buttons
+  and **no text input**. Each suggestion is sent to the real
+  `POST /api/v1/chatbot`; the export's hardcoded JS answers are **not**
+  shipped. Adding a free-text input would be a redesign — ask first.
+- **"Latest Pending Requests"** cards are wired to
+  `GET /api/v1/donations/public` (first 3, newest first) — the export shows
+  static example cards, real data replaces them (loading/error/empty states
+  in place; designed error state until backend Phase 4 ships).
+- **Hero / availability / impact statistics** (14,820 donors, 384 per group,
+  98.4%, etc.) are design content — **no endpoint exists for them** anywhere
+  in `API_ENDPOINTS.md`. Kept verbatim from the export; flag if live figures
+  are wanted later.
+- Hero and editorial **images** are the Stitch remote placeholder assets
+  (`lh3.googleusercontent.com`), kept as exported.
 
 ## Known data-source states (frontend-first build)
 

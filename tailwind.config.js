@@ -12,13 +12,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // --- shadcn/ui semantic slots → BloodBridge palette ---
+        // --- shadcn/ui semantic slots (used by src/components/ui/*) ---
         background: "#FAF7F2", // warm ivory page ground
         foreground: "#252B32", // on-surface text
         card: { DEFAULT: "#FFFFFF", foreground: "#252B32" },
         popover: { DEFAULT: "#FFFFFF", foreground: "#252B32" },
-        primary: { DEFAULT: "#8F2635", foreground: "#FFFFFF" }, // burgundy
-        secondary: { DEFAULT: "#F3EFE8", foreground: "#252B32" }, // soft fill
         muted: { DEFAULT: "#F3EFE8", foreground: "#5C6066" },
         accent: { DEFAULT: "#FFEDEC", foreground: "#66031B" },
         destructive: { DEFAULT: "#C53C4C", foreground: "#FFFFFF" },
@@ -26,24 +24,43 @@ module.exports = {
         input: "#EAE4DD",
         ring: "#8F2635",
 
-        // --- design-system tokens ---
-        ivory: "#FAF7F2",
-        surface: "#FFFFFF", // pure white (cards, topbars)
-        "on-surface": "#252B32", // primary text on surfaces
+        // --- design tokens: EXACT export names (code.html maps 1:1) ---
+        primary: { DEFAULT: "#8F2635", foreground: "#FFFFFF" }, // burgundy
         "on-primary": "#FFFFFF",
+        "primary-container": "#FFEDEC",
+        "on-primary-container": "#66031B",
+        secondary: { DEFAULT: "#F07868", foreground: "#410000" }, // coral
+        "on-secondary": "#410000",
+        "secondary-container": "#FFEDEA",
+        "on-secondary-container": "#630F09",
+        tertiary: { DEFAULT: "#176B68", foreground: "#FFFFFF" }, // deep teal
+        "on-tertiary": "#FFFFFF",
+        "tertiary-container": "#E6F4F3",
+        "on-tertiary-container": "#003735",
+        surface: "#FFFFFF", // pure white (cards, topbars)
+        "on-surface": "#252B32",
+        "surface-ivory": "#FAF7F2",
         "surface-container": "#F3EFE8",
+        "on-surface-container": "#252B32",
         "secondary-text": "#5C6066",
         outline: "#EAE4DD",
         "outline-strong": "#D5CCC2",
-        coral: "#F07868", // design "secondary"
-        "primary-container": "#FFEDEC",
-        "on-primary-container": "#66031B",
-        tertiary: { DEFAULT: "#176B68", foreground: "#FFFFFF" }, // deep teal
-        "tertiary-container": "#E6F4F3",
-        success: { DEFAULT: "#23845B", foreground: "#FFFFFF", container: "#E8F5EE", "on-container": "#134E35" },
-        warning: { DEFAULT: "#D99A32", foreground: "#252B32", container: "#FDF5E6", "on-container": "#6B4708" },
-        danger: { DEFAULT: "#C53C4C", foreground: "#FFFFFF", container: "#FDECEE", "on-container": "#7A1824" },
-        info: { DEFAULT: "#3978B8", foreground: "#FFFFFF", container: "#EBF3FA", "on-container": "#19436E" },
+        success: { DEFAULT: "#23845B", foreground: "#FFFFFF" },
+        "on-success": "#FFFFFF",
+        "success-container": "#E8F5EE",
+        "on-success-container": "#134E35",
+        warning: { DEFAULT: "#D99A32", foreground: "#252B32" },
+        "on-warning": "#252B32",
+        "warning-container": "#FDF5E6",
+        "on-warning-container": "#6B4708",
+        danger: { DEFAULT: "#C53C4C", foreground: "#FFFFFF" },
+        "on-danger": "#FFFFFF",
+        "danger-container": "#FDECEE",
+        "on-danger-container": "#7A1824",
+        info: { DEFAULT: "#3978B8", foreground: "#FFFFFF" },
+        "on-info": "#FFFFFF",
+        "info-container": "#EBF3FA",
+        "on-info-container": "#19436E",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
