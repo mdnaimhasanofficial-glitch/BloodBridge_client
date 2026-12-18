@@ -157,6 +157,20 @@ decision. G-numbers follow
 - Edit remains pending-only (backend 409 per Q4) even though this export
   shows Edit on an in-progress row.
 
+## Create Donation Request (screen 9) notes
+
+- Export markup followed 1:1 (three numbered sections, readonly requester
+  fields, Cancel/Submit row). The export's district/upazila dropdowns list
+  5/4 sample options — the page uses the real 64 districts / 495 upazilas
+  from `lib/bangladesh.js` (same as register/search).
+- No status input exists (assignment §9: server forces `pending`), and no
+  requester id/name/email is sent — the server derives them from the
+  session.
+- Error states aren't designed in the export: 422 zod failures render as
+  inline field messages (`errors[]` from the envelope) plus a banner;
+  other failures (403 blocked, network) use the banner. Success shows a
+  toast then routes to My Donation Requests.
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
