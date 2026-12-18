@@ -2,11 +2,12 @@
 
 /**
  * Pill-row filter tabs used above tables (All / Pending / In Progress /
- * Done / Canceled). Active pill uses the design's primary-container pink.
+ * Done / Canceled) — from the my-requests / all-requests exports: active
+ * tab is solid primary, inactive is the design's ivory surface.
  */
-export default function FilterTabs({ tabs, value, onChange }) {
+export default function FilterTabs({ tabs, value, onChange, ariaLabel = "Filter" }) {
   return (
-    <div className="flex flex-wrap gap-2" role="tablist">
+    <div className="flex flex-wrap gap-2" role="tablist" aria-label={ariaLabel}>
       {tabs.map((tab) => {
         const active = tab.value === value;
         return (
@@ -16,10 +17,10 @@ export default function FilterTabs({ tabs, value, onChange }) {
             role="tab"
             aria-selected={active}
             onClick={() => onChange(tab.value)}
-            className={`rounded-full px-4 py-2 text-label-lg transition-state duration-state ${
+            className={`rounded-lg px-3.5 py-2 font-label text-label-md transition-colors duration-state-change ease-state-change ${
               active
-                ? "bg-primary-container text-on-primary-container"
-                : "bg-transparent text-secondary-text hover:bg-surface-container hover:text-foreground"
+                ? "bg-primary text-on-primary"
+                : "bg-surface-ivory text-secondary-text hover:text-on-surface"
             }`}
           >
             {tab.label}

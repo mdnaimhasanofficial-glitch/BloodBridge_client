@@ -138,6 +138,25 @@ decision. G-numbers follow
   rather than below the table as the assignment words it — same link,
   design's position.
 
+## My Donation Requests (screen 8) notes
+
+- **Table content follows the assignment, not this export.** The assignment
+  (§8) asks for "the same content as the recent donation request section
+  table in the Dashboard Home Page", so the page reuses the home's
+  `RequestsTable` (8 columns incl. Donor Info + Done/Cancel/View/Edit/Delete
+  actions). The export's simplified 6-column table (merged "Date & Time"
+  column, no Donor Info, View/Edit-only text buttons) is not followed.
+- **Search is client-side over the loaded page.** `GET /donations/mine`
+  accepts `page`, `limit`, `status` but has no search parameter; the input
+  filters the rows the current page returned (same approach as the public
+  requests page).
+- **FilterTabs / Pagination restyled** to these exports' actual look
+  (solid-primary rectangular tabs; "Showing X–Y of N requests" +
+  Previous/pages/Next with a ≤7-page window). Both components were unused
+  foundation pieces until this page.
+- Edit remains pending-only (backend 409 per Q4) even though this export
+  shows Edit on an in-progress row.
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
