@@ -50,8 +50,10 @@ decision. G-numbers follow
 - Hero and editorial **images** are the Stitch remote placeholder assets
   (`lh3.googleusercontent.com`), kept as exported.
 - **Shared chrome:** every public page gets the full exported
-  header/footer shell; the register/login exports show a compact 2-line
-  footer — the shared one is used instead for consistency.
+  header/footer shell; the register export shows a compact 2-line footer and
+  the login export shows no chrome at all (standalone split screen) — the
+  shared shell is used on both for consistency (recorded deviation). The
+  login split-screen itself is kept 1:1 inside that shell.
 - **Districts/upazilas** come from the register export's `upazilaMap`
   (5 districts, static reference data — no backend endpoint exists).
 

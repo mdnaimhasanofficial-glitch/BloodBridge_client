@@ -3,7 +3,7 @@
  * homepage design export (stitch_bloodbridge_healthcare_platform).
  * Pink rounded square, burgundy arch, coral inner arch, teal center dot.
  */
-export default function Logo({ size = 36, withWordmark = false }) {
+export default function Logo({ size = 36, withWordmark = false, onDark = false }) {
   return (
     <span className="inline-flex items-center gap-2">
       <svg
@@ -14,7 +14,8 @@ export default function Logo({ size = 36, withWordmark = false }) {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="36" height="36" rx="10" fill="#FFEDEC" />
+        {/* On the burgundy login panel the export uses a white tile. */}
+        <rect width="36" height="36" rx="10" fill={onDark ? "#FFFFFF" : "#FFEDEC"} />
         <path
           d="M9 24C9 17.5 14 11 18 7.5C22 11 27 17.5 27 24"
           stroke="#8F2635"
