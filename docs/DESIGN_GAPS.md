@@ -49,6 +49,11 @@ decision. G-numbers follow
   are wanted later.
 - Hero and editorial **images** are the Stitch remote placeholder assets
   (`lh3.googleusercontent.com`), kept as exported.
+- **Shared chrome:** every public page gets the full exported
+  header/footer shell; the register/login exports show a compact 2-line
+  footer — the shared one is used instead for consistency.
+- **Districts/upazilas** come from the register export's `upazilaMap`
+  (5 districts, static reference data — no backend endpoint exists).
 
 ## Known data-source states (frontend-first build)
 
