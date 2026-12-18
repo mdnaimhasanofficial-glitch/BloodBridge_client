@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Design tokens live in tailwind.config.js (JS object — easy to read and
+   edit); v4 loads it here so export classes map 1:1. */
+@config "../../tailwind.config.js";
+
+/* ---------------------------------------------------------------------------
+   BloodBridge theme
+   Design tokens (STITCH_DESIGN_SYSTEM.md) mapped onto shadcn/ui semantic
+   variables. Tailwind classes read the same values from tailwind.config.js.
+   The design system is light-only — no dark theme.
+--------------------------------------------------------------------------- */
+:root {
+  /* shadcn/ui semantic slots */
+  --background: #faf7f2; /* warm ivory page ground */
+  --foreground: #252b32; /* on-surface text */
+  --card: #ffffff;
+  --card-foreground: #252b32;
+  --popover: #ffffff;
+  --popover-foreground: #252b32;
+  --primary: #8f2635; /* burgundy */
+  --primary-foreground: #ffffff;
+  --secondary: #f3efe8; /* soft warm fill */
+  --secondary-foreground: #252b32;
+  --muted: #f3efe8;
+  --muted-foreground: #5c6066; /* secondary text */
+  --accent: #ffedec; /* primary-container pink */
+  --accent-foreground: #66031b;
+  --destructive: #c53c4c;
+  --destructive-foreground: #ffffff;
+  --border: #eae4dd; /* outline */
+  --input: #eae4dd;
+  --ring: #8f2635;
+  --radius: 12px; /* inputs & buttons */
+
+  /* sidebar slots (dashboard shell) */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #252b32;
+  --sidebar-primary: #8f2635;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffedec;
+  --sidebar-accent-foreground: #66031b;
+  --sidebar-border: #eae4dd;
+  --sidebar-ring: #8f2635;
+
+  /* design tokens (direct references) */
+  --primary-container: #ffedec;
+  --on-primary-container: #66031b;
+  --secondary-coral: #f07868;
+  --tertiary: #176b68;
+  --tertiary-container: #e6f4f3;
+  --surface-ivory: #faf7f2;
+  --surface-container: #f3efe8;
+  --secondary-text: #5c6066;
+  --outline: #eae4dd;
+  --outline-strong: #d5ccc2;
+  --success: #23845b;
+  --warning: #d99a32;
+  --danger: #c53c4c;
+  --info: #3978b8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: #faf7f2;
+    color: #252b32;
+    font-family: var(--font-inter), Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings + statistics use Plus Jakarta Sans (design typography) */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  /* Statistics are always tabular-nums in the design system */
+  .stat-lg,
+  [data-stat] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Filled input look from the design: no border, warm fill, focus ring */
+  .input-filled {
+    @apply w-full rounded-lg bg-surface-container px-4 py-3 text-sm text-on-surface outline-none transition-colors duration-state-change ease-state-change placeholder:text-secondary-text focus:ring-2 focus:ring-primary/30;
+  }
+
+  /* Design primary CTA — larger than the shadcn default (h-8) */
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-semibold text-on-primary transition-opacity duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Secondary CTA — outline style per the design system */
+  .btn-outline {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-outline-strong bg-transparent px-6 text-sm font-semibold text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container disabled:pointer-events-none disabled:opacity-50;
+  }
+}

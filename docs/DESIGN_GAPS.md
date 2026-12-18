@@ -1,0 +1,39 @@
+# Design Gaps & Decisions — BloodBridge Client
+
+Source of truth for visuals: the Stitch export
+`BloodBridge/stitch_bloodbridge_healthcare_platform.zip` (17 screens of
+`code.html`, extracted **outside** both repos). Canonical tokens:
+`BloodBridge_Server/docs/source/STITCH_DESIGN_SYSTEM.md`.
+
+This file records every gap between the export, the assignment, and the
+implemented UI. Nothing here was invented silently — each row is an approved
+decision. G-numbers follow
+`BloodBridge_Server/docs/source/STITCH_FIGMA_DESIGN_REFERENCE.md`.
+
+| # | Gap | Decision (approved) |
+|---|---|---|
+| G1 | Sticker-sheet component files absent from ZIP | No action — component markup exists inside each `code.html` |
+| G2 | Logged-in public navbar not exported | Composed from design tokens: Home · Donation Requests · Search Donors · **Funding** (assignment §5) + avatar dropdown (Dashboard · Profile · Logout). Logged-out state stays exactly as exported. |
+| G3 | Admin & volunteer have no Profile entry point | Topbar avatar pill (which already links to Profile on the donor screen) is used for **all roles** → `/dashboard/profile`. No new sidebar items — sidebar nav matches each export. |
+| G4 | No mobile/tablet frames; chatbot widget only on homepage | Responsive behavior via Tailwind breakpoints as the exports do. **Chatbot widget: homepage only** (user decision, matches export). |
+| G5 | Search pre-search default state not exported | Composed minimal: search fields in resting state + hint line ("Choose blood group, district and upazila, then search."). Uses only design tokens, no invented visuals. |
+| G6 | Volunteer filter tabs lack "Canceled" | **Follow the export** (All · Pending · In Progress · Done). Canceled items are still visible under "All". Revisit only if asked. |
+| G7 | Admin All Users table has no pagination | **Add** the standard design pagination (`Previous | n | Next`) — backend supports `page/limit`, and every other table has it. |
+| G8 | Notifications bell has no API/assignment counterpart | **Omitted** (user decision). No fake badge counts, no invented API. |
+| G9 | No exported loading/error/validation states | Loading → `LoadingState`/`Skeleton`; failure → `ErrorState` with the server's safe message; validation → `ERROR_HANDLING.md` rules. All styled from design tokens. |
+| G10 | "Preview Empty State" button is Stitch tooling chrome | Ignored — not app UI. |
+| G11 | Funding presets in USD; Stripe vs SSLCommerz unresolved | USD presets kept as designed; payment provider = **Stripe test mode** pending server `OPEN_QUESTIONS.md` Q1. Success/cancel pages show a message only — status is never set client-side. |
+
+## Additions beyond the export (design-consistent, flagged)
+
+| Addition | Why |
+|---|---|
+| `/funding/success` and `/funding/cancel` pages | Stripe Checkout `success_url`/`cancel_url` targets (PAYMENT_STRIPE.md). Message-only pages; not in the export. |
+| Blocked-account and Access-Denied screens (in `PrivateRoute`) | Backend-driven states (`status: blocked`, role gate) have no exported frame. Simple centered card using existing tokens. |
+| Logged-in mobile drawer in the public header | G2 has no mobile frame; drawer reuses the exported mobile-drawer markup. |
+
+## Known data-source states (frontend-first build)
+
+Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
+contact, chatbot) render their **designed error state** until those endpoints
+ship — never mock data. They are re-tested live once the server modules land.
