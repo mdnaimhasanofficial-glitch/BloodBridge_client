@@ -74,6 +74,22 @@ decision. G-numbers follow
 - Error frame for the search call uses the shared `ErrorState` (G9) — the
   export has no error state for this screen.
 
+## Public requests page (screen 5) notes
+
+- **Detail modal kept as exported** (not a redirect to the details page):
+  `GET /donations/:id` requires a session, so public visitors would hit the
+  login wall. The modal CTA follows the export for guests
+  ("Login to Respond" → `/login`); signed-in users see a composed
+  "View Full Details" → `/donation-requests/:id` (same tokens, no new
+  visuals).
+- **Blood group + district** filters are sent to the server
+  (`?bloodGroup=&district=` — supported by the endpoint); the
+  "Recipient or upazila" box filters the loaded list client-side because the
+  API has no text-search parameter.
+- The modal's **Hospital row renders only when the API returns it** —
+  the public endpoint deliberately omits `hospitalName`, so guests see
+  date/time only (row hidden, not faked).
+
 ## Known data-source states (frontend-first build)
 
 Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,

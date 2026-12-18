@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
+import { formatDate, formatTime } from "@/lib/datetime";
 import EmptyState from "@/components/EmptyState";
 import ErrorState from "@/components/ErrorState";
 import MaterialIcon from "@/components/MaterialIcon";
@@ -14,28 +15,6 @@ import { Skeleton } from "@/components/ui/skeleton";
  * GET /api/v1/donations/public (pending only, newest first; first 3 shown).
  * Loading / error / empty states until the backend Phase-4 module ships.
  */
-
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-
-/** "YYYY-MM-DD" → "Dec 18, 2026" (parsed as local date, no tz shift). */
-function formatDate(value) {
-  const [y, m, d] = String(value || "").split("-");
-  if (!y || !m || !d) return value;
-  return `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`;
-}
-
-/** "HH:mm" → "10:30 AM". */
-function formatTime(value) {
-  const [hRaw, m = "00"] = String(value || "").split(":");
-  const hour = Number(hRaw);
-  if (Number.isNaN(hour)) return value;
-  const suffix = hour >= 12 ? "PM" : "AM";
-  const hour12 = hour % 12 || 12;
-  return `${hour12}:${m} ${suffix}`;
-}
 
 export default function LatestRequests() {
   const [items, setItems] = useState([]);
