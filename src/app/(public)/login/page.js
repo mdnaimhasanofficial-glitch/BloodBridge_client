@@ -41,7 +41,6 @@ export default function LoginPage() {
   // Already signed in? Skip the form.
   useEffect(() => {
     if (!authLoading && user) router.replace(safeNext());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authLoading, user, router]);
 
   const handleSubmit = async (event) => {
