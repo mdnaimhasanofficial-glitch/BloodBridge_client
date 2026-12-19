@@ -1,30 +1,105 @@
 # BloodBridge Client
 
-Frontend for the BloodBridge blood-donation platform — Next.js (App Router,
-JavaScript), Tailwind CSS, shadcn/ui, Better Auth.
+Frontend for **BloodBridge**, a blood-donation platform that connects donors with
+people in urgent need — search donors, manage donation requests, and fund
+life-saving transfusions. Built with Next.js (App Router, JavaScript), Tailwind
+CSS, shadcn/ui, and Better Auth against the real BloodBridge REST API.
 
-- **Backend:** sibling repo `BloodBridge_Server` (Express + MongoDB + Better
-  Auth). API contract: `BloodBridge_Server/docs/API_ENDPOINTS.md`.
-- **Design source:** the Stitch export `stitch_bloodbridge_healthcare_platform/`
-  (kept outside the repo) — 17 screens of `code.html` + tokens from
-  `BloodBridge_Server/docs/source/STITCH_DESIGN_SYSTEM.md`.
-- **Gap decisions:** [`docs/DESIGN_GAPS.md`](docs/DESIGN_GAPS.md).
-- **Working conventions:** [`AGENTS.md`](AGENTS.md).
+## Repository links
 
-## Getting started
+- **Frontend:** https://github.com/mdnaimhasanofficial-glitch/BloodBridge_client
+- **Backend:** https://github.com/mdnaimhasanofficial-glitch/BloodBridge_server
+
+## Features
+
+- **Homepage** — hero, live donation-request highlights, impact stats, contact
+  form (wired to `POST /contact`), and an AI chatbot widget (wired to
+  `POST /chatbot`; homepage-only by design).
+- **Authentication** — email/password registration and login via Better Auth.
+  Sessions survive page refresh; role and status are always re-derived from the
+  server (`GET /auth/me`), never trusted from the client.
+- **Public pages** — donor search with blood-group/district/upazila filters
+  (`GET /users/search`), donation-request list with detail modal, and a request
+  detail page with the accept flow.
+- **Donor dashboard** — role-aware dashboard home, my donation requests
+  (status tabs, search, pagination), and create/edit request forms with a
+  district → upazila cascade plus server field-error mapping. Editing locks once
+  a request leaves `pending`.
+- **Admin & volunteer dashboards** — role-specific overview homes with platform
+  stats and activity feeds.
+- **Responsive layout** — mobile drawer navigation, responsive grids, and
+  horizontally scrollable tables across phone, tablet, and desktop.
+
+### Not yet implemented
+
+- Profile page (`/dashboard/profile`)
+- Admin **All Users** (`/dashboard/all-users`) and **All Donation Requests**
+  (`/dashboard/all-blood-donation-request`) pages
+- Funding flow (`/funding` + Stripe success/cancel pages)
+
+## Technologies
+
+- [Next.js 16](https://nextjs.org/) — App Router, React Server Components, partial prerendering
+- [React 19](https://react.dev/) with JavaScript (no TypeScript)
+- [Tailwind CSS v4](https://tailwindcss.com/) + design tokens from the Stitch design system
+- [shadcn/ui](https://ui.shadcn.com/) on Radix UI primitives
+- [Better Auth](https://www.better-auth.com/) client for session management
+- [Sonner](https://sonner.emilkowaldski.dev/) for toasts
+- ESLint (`eslint-config-next`)
+
+## Environment variables
+
+Create `.env.local` (gitignored) — frontend-only `NEXT_PUBLIC_*` values:
 
 ```bash
-npm install
-npm run dev     # http://localhost:3000 (backend runs on :5000)
-npm run build   # production build check
-```
-
-Environment (`.env.local`, gitignored):
-
-```
+# Base URL of the BloodBridge backend (required)
 NEXT_PUBLIC_API_URL=http://localhost:5000
-NEXT_PUBLIC_IMGBB_KEY=        # register avatar upload (optional)
+
+# Optional: ImageBB public key for the register-page avatar upload.
+# Leave empty to fall back to an image-URL field.
+NEXT_PUBLIC_IMGBB_KEY=
 ```
 
-No secrets ever live in this repo — Stripe/DB/Better Auth keys stay in
-`BloodBridge_Server/.env`.
+No secrets ever live in this repository — Stripe, database, and Better Auth
+keys belong exclusively in `BloodBridge_Server/.env`.
+
+## Installation
+
+```bash
+git clone https://github.com/mdnaimhasanofficial-glitch/BloodBridge_client.git
+cd BloodBridge_client
+npm install
+
+# create .env.local (see Environment variables above)
+
+npm run dev     # http://localhost:3000 — backend runs on http://localhost:5000
+npm run build   # production build
+npm start       # serve the production build
+npm run lint    # ESLint
+```
+
+## Deployment (Vercel)
+
+The project is Vercel-ready — a standard Next.js build with no custom
+deployment config required:
+
+1. Import this repository in Vercel (framework preset: **Next.js**, auto-detected).
+2. Set `NEXT_PUBLIC_API_URL` (and optionally `NEXT_PUBLIC_IMGBB_KEY`) under
+   **Project → Environment Variables** — point it at the deployed backend origin.
+3. Deploy.
+
+**Live URL (placeholder):** `https://<your-app-name>.vercel.app`
+_(replace with the actual URL after the first deployment — none is configured yet.)_
+
+Cross-origin note: the frontend calls the backend with `credentials: "include"`,
+so the deployed backend must allow the Vercel origin in its CORS configuration
+and issue `Secure; SameSite=None` session cookies.
+
+## Documentation
+
+- **API contract:** `BloodBridge_Server/docs/API_ENDPOINTS.md` (sibling backend repo)
+- **Design source:** the Stitch export `stitch_bloodbridge_healthcare_platform/`
+  (kept outside this repo) — 17 screens of `code.html` plus tokens from
+  `BloodBridge_Server/docs/source/STITCH_DESIGN_SYSTEM.md`
+- **Design gap decisions:** [`docs/DESIGN_GAPS.md`](docs/DESIGN_GAPS.md)
+- **Working conventions:** [`AGENTS.md`](AGENTS.md)
