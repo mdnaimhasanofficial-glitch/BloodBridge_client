@@ -13,7 +13,7 @@ import MaterialIcon from "@/components/MaterialIcon";
  * and submit label differ.
  *
  * The parent owns the API call: it passes `submitting` and an async
- * `onSubmit(values)` that may throw an ApiError. This component maps 422
+ * `onSubmit(values)` that may throw an ApiError. This component maps 400
  * zod failures to inline field messages and everything else to the banner,
  * so both pages render errors identically.
  */
@@ -71,8 +71,8 @@ export default function DonationRequestForm({
     try {
       await onSubmit(form);
     } catch (error) {
-      if (error.status === 422 && Array.isArray(error.errors)) {
-        // Zod failures: { path, message }[] → show them under each field.
+      if (error.status === 400 && Array.isArray(error.errors)) {
+        // Zod failures (400 per ERROR_HANDLING.md): { path, message }[] → under each field.
         const next = {};
         for (const item of error.errors) {
           if (item.path && !next[item.path]) next[item.path] = item.message;

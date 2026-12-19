@@ -65,7 +65,7 @@ export default function EditDonationRequestPage() {
         load();
         return;
       }
-      throw error; // the shared form renders 422 field errors / banner
+      throw error; // the shared form renders 400 field errors / banner
     } finally {
       setSubmitting(false);
     }
