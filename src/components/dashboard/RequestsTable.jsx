@@ -16,6 +16,8 @@ import MaterialIcon from "@/components/MaterialIcon";
  *
  * Rules (assignment + backend):
  *  - Done / Cancel only while status is inprogress
+ *  - Accept (admin/volunteer all-requests page) only while pending —
+ *    POST /donations/:id/accept
  *  - Edit only while pending (the API 409s edits after acceptance —
  *    OPEN_QUESTIONS Q4)
  *  - Delete always asks for confirmation first
@@ -27,6 +29,8 @@ export default function RequestsTable({
   canStatus = true,
   canEdit = true,
   canDelete = true,
+  canAccept = false,
+  actionsLabel = "Actions",
 }) {
   const [pendingDelete, setPendingDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -39,6 +43,18 @@ export default function RequestsTable({
         method: "PATCH",
         body: { status },
       });
+      onChanged();
+    } catch (error) {
+      setActionError(error.message);
+    }
+  };
+
+  // Admin/volunteer: approve a pending request → inprogress (assigned to
+  // whoever clicks — the API rejects the requester accepting their own).
+  const runAccept = async (request) => {
+    setActionError("");
+    try {
+      await apiFetch(`/api/v1/donations/${request._id}/accept`, { method: "POST" });
       onChanged();
     } catch (error) {
       setActionError(error.message);
@@ -102,7 +118,7 @@ export default function RequestsTable({
               scope="col"
               className="px-gutter-md py-3.5 text-right font-label text-label-md text-secondary-text"
             >
-              Actions
+              {actionsLabel}
             </th>
           </tr>
         </thead>
@@ -145,6 +161,16 @@ export default function RequestsTable({
                 </td>
                 <td className="px-gutter-md py-4 text-right">
                   <div className="inline-flex items-center justify-end gap-1.5">
+                    {canAccept && pending && (
+                      <button
+                        type="button"
+                        onClick={() => runAccept(request)}
+                        className="rounded-md bg-primary-container px-2.5 py-1 font-label text-label-md text-on-primary-container hover:opacity-90"
+                      >
+                        Accept
+                      </button>
+                    )}
+
                     {canStatus && inprogress && (
                       <>
                         <button

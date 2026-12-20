@@ -92,11 +92,11 @@ export default function HomePage() {
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-card border border-outline bg-primary shadow-sm">
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrDenE0MZiHPz4NC44b0mkX9Irxrg6hCd5mi_eC6EVIns12ECbOapEKlGc0xKk_fKYMIespbKImcFoMxdxsqsH7wo-lTC70ccFl4Ljluoi7mGoYj8iVosXN8PtwZVd3q6U0EqX2nkwHr2WpPbXkga_6hedTEC2DfrWLCBZBP6JnnSHysIxPGWx73f-4q2ZFM-iuCHoVkj81XeGVLBzG3MSMpHM0c7EGl6caxhcZvHq4E7ij6o6U8P4K_thkXYu8"
+                src=''
                 alt="A smiling blood donor speaking with a compassionate nurse in a sunlit modern clinic"
-                className="h-[380px] w-full object-cover opacity-90 sm:h-[460px]"
+                className="h-95 w-full object-cover opacity-90 sm:h-115"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/50 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/50 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-gutter-md bg-primary/90 p-gutter-lg text-on-primary sm:flex-row sm:items-end sm:p-gutter-xl">
                 <div>
                   <p className="font-label text-label-md text-on-primary">Live Network Pulse</p>
