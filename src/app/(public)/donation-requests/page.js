@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatTime } from "@/lib/datetime";
@@ -24,11 +25,11 @@ import MaterialIcon from "@/components/MaterialIcon";
  * "View Full Details" instead (documented in docs/DESIGN_GAPS.md).
  */
 
-export default function DonationRequestsPage() {
+function DonationRequestsPage({ initialGroup = "all" }) {
   const { user } = useAuth();
 
   const [filters, setFilters] = useState({
-    bloodGroup: "all",
+    bloodGroup: initialGroup,
     district: "all",
     query: "",
   });
@@ -353,5 +354,51 @@ export default function DonationRequestsPage() {
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * Homepage availability cards link here with `?group=A+` — prefill the blood
+ * group filter from that query param (keyed so client-side navigation to a
+ * different group remounts with fresh state). useSearchParams sits inside the
+ * required Suspense boundary (cacheComponents / instant navigation).
+ */
+function DonationRequestsWithParams() {
+  const searchParams = useSearchParams();
+  const group = searchParams.get("group");
+  const initialGroup = BLOOD_GROUPS.includes(group) ? group : "all";
+
+  return (
+    <DonationRequestsPage key={initialGroup} initialGroup={initialGroup} />
+  );
+}
+
+function DonationRequestsFallback() {
+  return (
+    <section className="py-section-sm lg:py-gutter-xl">
+      <div
+        aria-label="Loading donation requests"
+        className="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-lg px-gutter-md sm:px-gutter-lg md:grid-cols-2 lg:grid-cols-3 lg:px-gutter-xl"
+      >
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="flex animate-pulse flex-col gap-gutter-md rounded-card border border-outline bg-surface p-gutter-lg"
+          >
+            <div className="h-5 w-40 rounded bg-surface-container" />
+            <div className="h-4 w-28 rounded bg-surface-container" />
+            <div className="mt-2 h-10 rounded-lg bg-surface-container" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DonationRequestsRoute() {
+  return (
+    <Suspense fallback={<DonationRequestsFallback />}>
+      <DonationRequestsWithParams />
+    </Suspense>
   );
 }

@@ -51,17 +51,17 @@ export default function Footer() {
               Email: mdnaimhasan.official@gmail.com
             </p>
             <div className="flex items-center gap-gutter-sm pt-gutter-xs">
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 aria-label="BloodBridge on X"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline text-secondary-text transition-colors hover:border-primary hover:text-primary"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M4 4l16 16M20 4L4 20" />
                 </svg>
-              </a>
-              <a
-                href="#contact"
+              </Link>
+              <Link
+                href="/#contact"
                 aria-label="BloodBridge on LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline text-secondary-text transition-colors hover:border-primary hover:text-primary"
               >
@@ -70,9 +70,9 @@ export default function Footer() {
                   <rect width="4" height="12" x="2" y="9" />
                   <circle cx="4" cy="4" r="2" />
                 </svg>
-              </a>
-              <a
-                href="#contact"
+              </Link>
+              <Link
+                href="/#contact"
                 aria-label="BloodBridge on Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-outline text-secondary-text transition-colors hover:border-primary hover:text-primary"
               >
@@ -81,7 +81,7 @@ export default function Footer() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -19,8 +19,10 @@ CSS, shadcn/ui, and Better Auth against the real BloodBridge REST API.
   Sessions survive page refresh; role and status are always re-derived from the
   server (`GET /auth/me`), never trusted from the client.
 - **Public pages** — donor search with blood-group/district/upazila filters
-  (`GET /users/search`), donation-request list with detail modal, and a request
-  detail page with the accept flow.
+  (`GET /users/search`, no donor contact details exposed), public pending
+  donation-request list with detail modal and `?group=` prefilling, a private
+  request detail page with the accept flow, plus per-page SEO metadata,
+  sitemap, robots, and a token-styled 404 page.
 - **Donor dashboard** — role-aware dashboard home, my donation requests
   (status tabs, search, pagination), and create/edit request forms with a
   district → upazila cascade plus server field-error mapping. Editing locks once
@@ -32,10 +34,8 @@ CSS, shadcn/ui, and Better Auth against the real BloodBridge REST API.
 
 ### Not yet implemented
 
-- Profile page (`/dashboard/profile`)
-- Admin **All Users** (`/dashboard/all-users`) and **All Donation Requests**
-  (`/dashboard/all-blood-donation-request`) pages
-- Funding flow (`/funding` + Stripe success/cancel pages)
+- Funding flow (`/funding` + Stripe success/cancel pages; the logged-in header
+  already links to `/funding` per assignment §5, awaiting its backend module)
 
 ## Technologies
 
@@ -58,6 +58,10 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 # Optional: ImageBB public key for the register-page avatar upload.
 # Leave empty to fall back to an image-URL field.
 NEXT_PUBLIC_IMGBB_KEY=
+
+# Optional: public site origin for canonical URLs, sitemap, robots and OG.
+# Defaults to http://localhost:3000 when unset.
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 No secrets ever live in this repository — Stripe, database, and Better Auth
@@ -84,8 +88,10 @@ The project is Vercel-ready — a standard Next.js build with no custom
 deployment config required:
 
 1. Import this repository in Vercel (framework preset: **Next.js**, auto-detected).
-2. Set `NEXT_PUBLIC_API_URL` (and optionally `NEXT_PUBLIC_IMGBB_KEY`) under
-   **Project → Environment Variables** — point it at the deployed backend origin.
+2. Set `NEXT_PUBLIC_API_URL` (required), `NEXT_PUBLIC_SITE_URL` (your deployed
+   frontend origin, used by canonical/sitemap/robots) and optionally
+   `NEXT_PUBLIC_IMGBB_KEY` under **Project → Environment Variables** — point the
+   API URL at the deployed backend origin.
 3. Deploy.
 
 **Live URL (placeholder):** `https://<your-app-name>.vercel.app`

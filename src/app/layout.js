@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -20,7 +21,12 @@ export const metadata = {
     template: "%s | BloodBridge",
   },
   description:
-    "BloodBridge connects blood donors with people in urgent need. Find donors, manage donation requests, and give fund to save lives.",
+    "BloodBridge connects blood donors with people in urgent need. Find donors, respond to blood requests, and help save lives.",
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    siteName: "BloodBridge",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {

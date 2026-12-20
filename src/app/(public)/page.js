@@ -1,10 +1,12 @@
-/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
 
 import ChatbotWidget from "@/components/home/ChatbotWidget";
 import ContactSection from "@/components/home/ContactSection";
 import LatestRequests from "@/components/home/LatestRequests";
 import MaterialIcon from "@/components/MaterialIcon";
+import heroImage from "../../../public/hero-donor.webp";
+import editorialImage from "../../../public/editorial-community.webp";
 
 /**
  * Homepage — rebuilt section-by-section from the Stitch export
@@ -14,6 +16,21 @@ import MaterialIcon from "@/components/MaterialIcon";
  * NOTE: hero/availability/impact statistics are design content from the
  * export — there is no backend endpoint for them (see docs/DESIGN_GAPS.md).
  */
+
+export const metadata = {
+  title: { absolute: "BloodBridge — Connecting Lives Through Every Drop" },
+  description:
+    "BloodBridge connects blood donors with people in urgent need. Search verified donors, view pending blood donation requests, and support life-saving coordination.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "BloodBridge — Connecting Lives Through Every Drop",
+    description:
+      "Search verified blood donors, view pending requests, and coordinate life-saving donations with BloodBridge.",
+    url: "/",
+    siteName: "BloodBridge",
+    type: "website",
+  },
+};
 
 /** Live availability cards (export content, links to the requests page). */
 const AVAILABILITY = [
@@ -64,10 +81,10 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/donation-requests"
+                href="/search"
                 className="inline-flex items-center justify-center gap-gutter-sm rounded-lg border border-outline-strong bg-surface px-gutter-lg py-3.5 font-label text-label-lg text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span>Find Blood Donors</span>
+                <span>Search Donors</span>
               </Link>
             </div>
 
@@ -90,11 +107,15 @@ export default function HomePage() {
 
           {/* Hero visual with burgundy overlay */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-card border border-outline bg-primary shadow-sm">
-              <img
-                src=''
-                alt="A smiling blood donor speaking with a compassionate nurse in a sunlit modern clinic"
-                className="h-95 w-full object-cover opacity-90 sm:h-115"
+            <div className="relative h-95 overflow-hidden rounded-card border border-outline bg-primary shadow-sm sm:h-115">
+              <Image
+                src={heroImage}
+                alt="A nurse preparing a smiling blood donor for donation in a bright clinic"
+                fill
+                priority
+                placeholder="blur"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover opacity-90"
               />
               <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/50 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-gutter-md bg-primary/90 p-gutter-lg text-on-primary sm:flex-row sm:items-end sm:p-gutter-xl">
@@ -321,9 +342,10 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-md sm:px-gutter-lg lg:grid-cols-12 lg:px-gutter-xl">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-card border border-outline bg-surface shadow-sm">
-              <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrBaaGt1TZ9Py4_JgQK_bM3ZgGCx4GoU6wfvj4dj5zOw-QS_Kz4HnfyWRa7UBpRWTBYGsNYLn-zSM5oy7MsbORLQYWvAwBRlMlctmidKMAO8xKOWQiVa3Wfo-noWKN-Uzys5xG-Fhrs2XnvUot1mBeja2VjY8n6NJXk6ZuN_phn4RCJZaHEFsYQMP_yoKtRYMvfKrmUz2H5l0t00djVRrm0euGrVkxYVySCZ8PNgOZDH_d74D_3Foxmj0A0"
-                alt="Community volunteers and medical staff collaborating at a BloodBridge neighborhood drive"
+              <Image
+                src={editorialImage}
+                alt="A nurse drawing blood from a donor at a community blood drive"
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 className="h-[360px] w-full object-cover"
               />
             </div>

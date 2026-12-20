@@ -47,8 +47,23 @@ decision. G-numbers follow
   98.4%, etc.) are design content — **no endpoint exists for them** anywhere
   in `API_ENDPOINTS.md`. Kept verbatim from the export; flag if live figures
   are wanted later.
-- Hero and editorial **images** are the Stitch remote placeholder assets
-  (`lh3.googleusercontent.com`), kept as exported.
+- **Hero controls:** the primary CTA is "Become a Donor" → `/register`
+  (export "Join as a donor") and the secondary CTA is "Search Donors" →
+  `/search` per assignment §5 (the export's secondary button was labelled
+  "Find Blood Donors" and pointed at donor requests). Availability cards link
+  to `/donation-requests?group=XX`; that page now reads `?group=` and
+  prefills the blood-group filter from the query string.
+- **Hero and editorial images** are local WebP assets in `public/`
+  (`hero-donor.webp`, `editorial-community.webp`, `login-donation.webp`)
+  rendered with `next/image` (priority + blur placeholder where above the
+  fold). The Stitch export URLs were expiring `lh3.googleusercontent.com`
+  placeholders that now return an HTML error page, not an image — local
+  optimized assets replace them without changing the layout.
+- **SEO/accessibility:** home + route layouts export per-page metadata and
+  canonical URLs; `sitemap.js` and `robots.js` expose public routes and
+  disallow `/dashboard`, `/api/`, `/donation-requests/` (private details);
+  `not-found.js` renders a token-styled 404 in the public chrome; public
+  layout adds a skip link + `main#main-content` landmark.
 - **Shared chrome:** every public page gets the full exported
   header/footer shell; the register export shows a compact 2-line footer and
   the login export shows no chrome at all (standalone split screen) — the
@@ -85,7 +100,8 @@ decision. G-numbers follow
 - **Blood group + district** filters are sent to the server
   (`?bloodGroup=&district=` — supported by the endpoint); the
   "Recipient or upazila" box filters the loaded list client-side because the
-  API has no text-search parameter.
+  API has no text-search parameter. The page also accepts the homepage's
+  `?group=XX` deep link and prefills the blood-group select from it.
 - The modal's **Hospital row renders only when the API returns it** —
   the public endpoint deliberately omits `hospitalName`, so guests see
   date/time only (row hidden, not faked).
@@ -206,6 +222,8 @@ decision. G-numbers follow
 
 ## Known data-source states (frontend-first build)
 
-Pages wired to backend Phase-4 modules (users, donations, funding, dashboard,
-contact, chatbot) render their **designed error state** until those endpoints
-ship — never mock data. They are re-tested live once the server modules land.
+Public pages are wired to the live backend modules (users search, public
+donations, contact, chatbot) and show real loading/empty/error states from the
+API — never mock data. Funding is still awaiting its backend module, so the
+logged-in header's Funding link is a known dangling route until that module
+ships.

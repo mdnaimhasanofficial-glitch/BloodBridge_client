@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { useAuth } from "@/context/AuthContext";
 import Logo from "@/components/Logo";
 import MaterialIcon from "@/components/MaterialIcon";
+import loginImage from "../../../../public/login-donation.webp";
 
 /**
  * /login — rebuilt from bloodbridge_login/code.html (split-screen: editorial
@@ -86,12 +87,16 @@ export default function LoginPage() {
     <div className="grid grid-cols-1 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-12">
       {/* ---------- Left editorial visual panel ---------- */}
       <section className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-primary p-gutter-lg text-on-primary sm:p-gutter-xl lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:p-section-sm">
-        <img
-          src="https://lh3.googleusercontent.com/aida/ALJJyrAxcwN8mv23DiHO45AOqn4I42qTegZZEuaBYvCCziI_LVj5XJquOwkasEM4wHhbqzKTbrLd-VODM2pPMZOBBWTIi0uNumRqvYGk8ynyXcuMawOVUCukjmY5r09LG4n7Q3FXO-eRlsEfQJjNBY1d69_sI8_Q8ObaEnbvbuVp5Jzdo1WLdDicKt3I4JEF7vsHeaOvYUp_-_iDNoGKskGjhlCBYkDGMjNuGODVDlVd9NdKkstnyEfNnpMqyg"
+        <Image
+          src={loginImage}
           alt="Healthcare coordinator reviewing donor availability on a tablet"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          fill
+          priority
+          placeholder="blur"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/70 to-primary/50" />
+        <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/70 to-primary/50" />
 
         {/* Brand + back link */}
         <div className="relative z-10 flex items-center justify-between">
