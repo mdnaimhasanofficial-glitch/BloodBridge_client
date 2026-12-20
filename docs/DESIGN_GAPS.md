@@ -17,7 +17,7 @@ decision. G-numbers follow
 | G3 | Admin & volunteer have no Profile entry point | Topbar avatar pill (which already links to Profile on the donor screen) is used for **all roles** → `/dashboard/profile`. No new sidebar items — sidebar nav matches each export. |
 | G4 | No mobile/tablet frames; chatbot widget only on homepage | Responsive behavior via Tailwind breakpoints as the exports do. **Chatbot widget: homepage only** (user decision, matches export). |
 | G5 | Search pre-search default state not exported | Composed minimal: search fields in resting state + hint line ("Choose blood group, district and upazila, then search."). Uses only design tokens, no invented visuals. |
-| G6 | Volunteer filter tabs lack "Canceled" | **Follow the export** (All · Pending · In Progress · Done). Canceled items are still visible under "All". Revisit only if asked. |
+| G6 | Volunteer filter tabs lack "Canceled" | **Follow the export** (All · Pending · In Progress · Done) in `VolunteerRequests`. Canceled items are still visible under "All". Revisit only if asked. |
 | G7 | Admin All Users table has no pagination | **Add** the standard design pagination (`Previous | n | Next`) — backend supports `page/limit`, and every other table has it. |
 | G8 | Notifications bell has no API/assignment counterpart | **Omitted** (user decision). No fake badge counts, no invented API. |
 | G9 | No exported loading/error/validation states | Loading → `LoadingState`/`Skeleton`; failure → `ErrorState` with the server's safe message; validation → `ERROR_HANDLING.md` rules. All styled from design tokens. |
@@ -187,6 +187,22 @@ decision. G-numbers follow
   can't resolve while prerendering a dynamic route — Next instant-navigation
   rule). Static dashboard pages are unaffected (their hooks resolve at
   build); the route ships as Partial Prerender like the public details page.
+
+## Volunteer Dashboard (screens 16–17) notes
+
+- Built from the volunteer exports, not the admin ones: the topbar shows the
+  "Volunteer Access" pill (volunteer role only) and the All Donation Requests
+  page (`src/components/dashboard/VolunteerRequests.jsx`) opens with the
+  "Volunteer Permissions" info banner and the "Donation Status Coordination"
+  heading.
+- Screen 17's table has only Update Status + View (no Accept/Edit/Delete).
+  The select renders all four statuses as drawn, but only
+  `inprogress → done | canceled` is selectable — the backend rejects every
+  other transition (BUSINESS_LOGIC rules 13–14), so rows in any other state
+  keep a disabled select.
+- Filter tabs omit "Canceled" per the export (gap G6); canceled rows still
+  appear under "All". Pagination is kept on the table (backend returns
+  10/page) even though the export has no pagination frame.
 
 ## Known data-source states (frontend-first build)
 

@@ -181,6 +181,12 @@ export default function DashboardShell({ children }) {
           </div>
 
           <div className="flex items-center gap-gutter-sm">
+            {/* Export topbar badge — volunteer screens only (screen 16/17) */}
+            {user?.role === "volunteer" && (
+              <span className="rounded-full bg-tertiary-container px-3 py-1 font-label text-label-md text-on-tertiary-container">
+                Volunteer Access
+              </span>
+            )}
             {/* Avatar → profile (gap G3: gives admin/volunteer profile access) */}
             <Link
               href="/dashboard/profile"

@@ -6,6 +6,7 @@ import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import PrivateRoute from "@/components/guards/PrivateRoute";
 import RequestsTable from "@/components/dashboard/RequestsTable";
+import VolunteerRequests from "@/components/dashboard/VolunteerRequests";
 import FilterTabs from "@/components/FilterTabs";
 import Pagination from "@/components/Pagination";
 import EmptyState from "@/components/EmptyState";
@@ -22,6 +23,9 @@ import ErrorState from "@/components/ErrorState";
  *
  * Route-guarded for UX only — the backend re-checks role and ownership on
  * every request (ROLE_PERMISSION_MATRIX rows 21–26).
+ *
+ * Volunteers get their own screen 17 view (VolunteerRequests): Banner +
+ * "Donation Status Coordination" + status-select table, no admin actions.
  */
 const STATUS_TABS = [
   { value: "all", label: "All" },
@@ -42,6 +46,15 @@ export default function AllBloodDonationRequestsPage() {
 }
 
 function AllRequests() {
+  const { user } = useAuth();
+
+  // Each role has its own exported screen: admin (15) / volunteer (17).
+  if (user?.role === "volunteer") return <VolunteerRequests />;
+
+  return <AdminRequests />;
+}
+
+function AdminRequests() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
 
