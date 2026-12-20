@@ -11,6 +11,9 @@ const STYLES = {
   canceled: { label: "Canceled", className: "bg-danger-container text-on-danger-container" },
   active: { label: "Active", className: "bg-success-container text-on-success-container" },
   blocked: { label: "Blocked", className: "bg-danger-container text-on-danger-container" },
+  // Funding payment statuses (server-controlled, PAYMENT_STRIPE.md)
+  succeeded: { label: "Succeeded", className: "bg-success-container text-on-success-container" },
+  failed: { label: "Failed", className: "bg-danger-container text-on-danger-container" },
 };
 
 export default function StatusBadge({ status, label }) {

@@ -21,3 +21,21 @@ export function formatTime(value) {
   const hour12 = hour % 12 || 12;
   return `${hour12}:${m} ${suffix}`;
 }
+
+/** ISO timestamp (API Date) → "Dec 17, 2026" in the viewer's local time. */
+export function formatIsoDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+}
+
+/** ISO timestamp (API Date) → "Dec 17, 2026, 10:30 AM" local time. */
+export function formatIsoDateTime(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return `${formatIsoDate(value)}, ${formatTime(
+    `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`
+  )}`;
+}

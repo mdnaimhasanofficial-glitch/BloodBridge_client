@@ -22,7 +22,7 @@ decision. G-numbers follow
 | G8 | Notifications bell has no API/assignment counterpart | **Omitted** (user decision). No fake badge counts, no invented API. |
 | G9 | No exported loading/error/validation states | Loading → `LoadingState`/`Skeleton`; failure → `ErrorState` with the server's safe message; validation → `ERROR_HANDLING.md` rules. All styled from design tokens. |
 | G10 | "Preview Empty State" button is Stitch tooling chrome | Ignored — not app UI. |
-| G11 | Funding presets in USD; Stripe vs SSLCommerz unresolved | USD presets kept as designed; payment provider = **Stripe test mode** pending server `OPEN_QUESTIONS.md` Q1. Success/cancel pages show a message only — status is never set client-side. |
+| G11 | Funding presets in USD; Stripe vs SSLCommerz unresolved | USD presets kept as designed; payment provider = **Stripe test mode** pending server `OPEN_QUESTIONS.md` Q1. Success/cancel pages show a message only — status is never set client-side. The export's hardcoded funding figures/stats and client-side row injection are not shipped (see Funding page notes). |
 
 ## Additions beyond the export (design-consistent, flagged)
 
@@ -234,10 +234,47 @@ decision. G-numbers follow
   appear under "All". Pagination is kept on the table (backend returns
   10/page) even though the export has no pagination frame.
 
-## Known data-source states (frontend-first build)
+## Funding page (screen 7) notes
+
+- **Private page** wrapped in `PrivateRoute` inside the public chrome —
+  guests bounce to `/login?next=%2Ffunding` and return after sign-in; blocked
+  accounts see the shared blocked-account screen.
+- **Wired to the live backend:** the table reads
+  `GET /api/v1/funding?page=&limit=10` (real server-side pagination and
+  newest-first order) with loading/empty/error/retry states. Give Fund posts
+  `{ amount }` to `POST /api/v1/funding/create-session` and redirects the
+  browser to the returned Stripe Checkout `url`. Payment status is never set
+  client-side; success/cancel pages only display a message, and the real
+  `pending → succeeded/failed/canceled` status appears on `/funding` after
+  Stripe's signed webhook reaches the server.
+- **Presets and limits:** `$25 / $50 / $100 / $250` presets kept from the
+  export; amount input accepts USD with minimum `$0.50` (approved
+  `VALIDATION.md` / Stripe minimum) instead of the export's `min="5"`, max
+  `$100,000`, in cents. Submit disables while requesting and shows safe API
+  errors (blocked, rate-limited, Stripe unavailable).
+- **Table additions:** the export's three columns (Contributor name, Fund
+  amount, Funding date) are kept and `Status` is added (required by
+  `API_ENDPOINTS.md`), plus a Details modal showing the safe API fields
+  (`id`, timestamps, status). `StatusBadge` now recognizes the funding
+  statuses `succeeded` and `failed`.
+- **Summary cards are honest placeholders:** the export's three cards (Total
+  Funding Raised / Total Contributors / Emergency Drives Funded) are shown
+  with `—` captions because no documented funding statistics API and no
+  "emergency drives" model exist; the export's hardcoded figures and
+  client-side "add amount to total" JS are not shipped. `totalFunding` is
+  available only on the admin/volunteer dashboard via
+  `GET /api/v1/dashboard/stats`.
+- **Success/cancel targets:** `PAYMENT_STRIPE.md` routes Checkout back to
+  `/funding/success?session_id=…` and `/funding/cancel`; both pages are
+  message-only and never mutate status.
+- **Date formatting:** ISO timestamps from the API are formatted in the
+  viewer's local timezone (`formatIsoDate`/`formatIsoDateTime` in
+  `src/lib/datetime.js`).
+
+## Known data-source states
 
 Public pages are wired to the live backend modules (users search, public
 donations, contact, chatbot) and show real loading/empty/error states from the
-API — never mock data. Funding is still awaiting its backend module, so the
-logged-in header's Funding link is a known dangling route until that module
-ships.
+API — never mock data. The Funding page is now wired to the live funding
+module, so the logged-in header's Funding link resolves to a real page;
+success/cancel pages are message-only by design.
