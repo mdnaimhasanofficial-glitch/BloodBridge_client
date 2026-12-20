@@ -16,7 +16,7 @@ decision. G-numbers follow
 | G2 | Logged-in public navbar not exported | Composed from design tokens: Home · Donation Requests · Search Donors · **Funding** (assignment §5) + avatar dropdown (Dashboard · Profile · Logout). Logged-out state stays exactly as exported. |
 | G3 | Admin & volunteer have no Profile entry point | Topbar avatar pill (which already links to Profile on the donor screen) is used for **all roles** → `/dashboard/profile`. No new sidebar items — sidebar nav matches each export. |
 | G4 | No mobile/tablet frames; chatbot widget only on homepage | Responsive behavior via Tailwind breakpoints as the exports do. **Chatbot widget: homepage only** (user decision, matches export). |
-| G5 | Search pre-search default state not exported | Composed minimal: search fields in resting state + hint line ("Choose blood group, district and upazila, then search."). Uses only design tokens, no invented visuals. |
+| G5 | Search pre-search default state not exported | Composed minimal: search form defaults (O-, Dhaka, All Upazilas) + centered "Ready to Search Verified Donors" hint card. No results request is made until Search Donors is clicked. |
 | G6 | Volunteer filter tabs lack "Canceled" | **Follow the export** (All · Pending · In Progress · Done) in `VolunteerRequests`. Canceled items are still visible under "All". Revisit only if asked. |
 | G7 | Admin All Users table has no pagination | **Add** the standard design pagination (`Previous | n | Next`) — backend supports `page/limit`, and every other table has it. |
 | G8 | Notifications bell has no API/assignment counterpart | **Omitted** (user decision). No fake badge counts, no invented API. |
@@ -88,6 +88,20 @@ decision. G-numbers follow
   Coordinator Desk". Label kept from the export.
 - Error frame for the search call uses the shared `ErrorState` (G9) — the
   export has no error state for this screen.
+- **Filters and states:** changing blood group, district, or upazila resets
+  previous results to the initial state (no stale donors under new filter
+  values), and district changes reset upazila to "All Upazilas". All selects
+  disable while a search is in flight; the form only calls
+  `GET /users/search` on submit, never on load or filter change.
+- **Privacy note:** results include a token-styled note that donor contact
+  details are never published; no contact fields are requested from the API.
+  Result portraits use `loading="lazy"`/`decoding="async"`.
+- **Eligibility wording:** the approved schema has no donor availability or
+  cooldown field, so cards say "Active verified network donor" only for the
+  documented active-account restriction (admins and blocked accounts are
+  excluded by the backend).
+- A visually hidden `role="status"` live region announces loading, result
+  count, empty, and error states for assistive technology.
 
 ## Public requests page (screen 5) notes
 

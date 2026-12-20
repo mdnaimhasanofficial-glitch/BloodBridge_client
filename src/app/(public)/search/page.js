@@ -29,12 +29,27 @@ export default function SearchPage() {
   const [donors, setDonors] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
 
+  const applyFilter = (field, value) => {
+    setFilters((current) =>
+      field === "district"
+        ? { ...current, district: value, upazila: "all" }
+        : { ...current, [field]: value }
+    );
+    // Filters changed after a previous search: clear stale results so the
+    // screen never pairs old donors with new filter values.
+    setDonors([]);
+    setErrorMessage("");
+    setState("initial");
+  };
+
   const update = (field) => (event) =>
-    setFilters((current) => ({ ...current, [field]: event.target.value }));
+    applyFilter(field, event.target.value);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (state === "loading") return;
     setState("loading");
+    setErrorMessage("");
 
     const params = new URLSearchParams({
       bloodGroup: filters.bloodGroup,
@@ -61,10 +76,24 @@ export default function SearchPage() {
   };
 
   const selectClass =
-    "w-full rounded-lg border border-outline-strong bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary";
+    "w-full rounded-lg border border-outline-strong bg-surface px-gutter-md py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-60";
+
+  const statusMessage =
+    state === "loading"
+      ? "Searching verified donors"
+      : state === "results"
+        ? `${donors.length} verified donor${donors.length === 1 ? "" : "s"} found`
+        : state === "empty"
+          ? "No donors matched your search"
+          : state === "error"
+            ? errorMessage
+            : "";
 
   return (
-    <section className="py-section-sm lg:py-gutter-xl">
+    <section
+      aria-busy={state === "loading"}
+      className="py-section-sm lg:py-gutter-xl"
+    >
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
         {/* ---------------- Search form ---------------- */}
         <div className="flex flex-col gap-gutter-lg rounded-card border border-outline bg-surface p-gutter-lg shadow-sm sm:p-gutter-xl">
@@ -95,6 +124,7 @@ export default function SearchPage() {
                 required
                 value={filters.bloodGroup}
                 onChange={update("bloodGroup")}
+                disabled={state === "loading"}
                 className={selectClass}
               >
                 {BLOOD_GROUPS.map((group) => (
@@ -112,13 +142,8 @@ export default function SearchPage() {
               <select
                 required
                 value={filters.district}
-                onChange={(event) =>
-                  setFilters((current) => ({
-                    ...current,
-                    district: event.target.value,
-                    upazila: "all",
-                  }))
-                }
+                onChange={update("district")}
+                disabled={state === "loading"}
                 className={selectClass}
               >
                 {DISTRICTS.map((district) => (
@@ -136,6 +161,7 @@ export default function SearchPage() {
               <select
                 value={filters.upazila}
                 onChange={update("upazila")}
+                disabled={state === "loading"}
                 className={selectClass}
               >
                 <option value="all">All Upazilas</option>
@@ -157,6 +183,10 @@ export default function SearchPage() {
             </button>
           </form>
         </div>
+
+        <p role="status" aria-live="polite" className="sr-only">
+          {statusMessage}
+        </p>
 
         {/* ---------------- G5: initial state (before any search) ---------------- */}
         {state === "initial" && (
@@ -230,6 +260,17 @@ export default function SearchPage() {
               </button>
             </div>
 
+            <p className="flex items-start gap-gutter-sm rounded-lg bg-surface-container px-gutter-md py-3 font-body text-body-sm text-secondary-text">
+              <MaterialIcon
+                name="privacy_tip"
+                className="text-body-md text-tertiary"
+              />
+              <span>
+                Donor contact details are never published. Use the
+                coordination desk to arrange a donation privately.
+              </span>
+            </p>
+
             <div className="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-3">
               {donors.map((donor) => (
                 <article
@@ -243,6 +284,8 @@ export default function SearchPage() {
                         <img
                           src={donor.image}
                           alt={`Portrait of ${donor.name}`}
+                          loading="lazy"
+                          decoding="async"
                           className="h-14 w-14 shrink-0 rounded-full border border-outline object-cover"
                         />
                       ) : (
