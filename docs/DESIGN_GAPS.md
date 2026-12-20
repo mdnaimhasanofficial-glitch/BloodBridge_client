@@ -31,14 +31,24 @@ decision. G-numbers follow
 | `/funding/success` and `/funding/cancel` pages | Stripe Checkout `success_url`/`cancel_url` targets (PAYMENT_STRIPE.md). Message-only pages; not in the export. |
 | Blocked-account and Access-Denied screens (in `PrivateRoute`) | Backend-driven states (`status: blocked`, role gate) have no exported frame. Simple centered card using existing tokens. |
 | Logged-in mobile drawer in the public header | G2 has no mobile frame; drawer reuses the exported mobile-drawer markup. |
-| Error bubble style in the chatbot panel | Export only shows success replies; failures use the `danger-container` token pair (G9). |
+| Free-text input + Send button in the chatbot panel | User-requested chat requirement (message input/send). The export only shows suggestion buttons; the composer uses the existing input/button tokens. |
+| Error bubble style + Try again action in the chatbot panel | Export only shows success replies; failures use the `danger-container` token pair (G9) and retry the last question without duplicating the user message. |
 
 ## Homepage (screen 1) notes
 
-- **Chatbot is suggestion-driven** — the export panel has 4 question buttons
-  and **no text input**. Each suggestion is sent to the real
-  `POST /api/v1/chatbot`; the export's hardcoded JS answers are **not**
-  shipped. Adding a free-text input would be a redesign — ask first.
+- **Chatbot:** the export panel has 4 suggestion buttons with hardcoded JS
+  answers; those answers are **not** shipped. Suggestions and free-text
+  questions are sent to the real `POST /api/v1/chatbot` (user-requested
+  message input + Send button, styled with the existing input/button tokens).
+  The panel shows the user's questions, AI replies, a loading state, an error
+  bubble with Try again, and the empty conversation state (greeting +
+  suggestions). Input is trimmed and capped at 500 characters (matching
+  `VALIDATION.md`); submissions are locked while a request is in flight.
+  No conversation history endpoint is documented, so messages stay in
+  component memory and reset on page refresh. The endpoint is public
+  (`auth: false`), so no auth-expiry flow applies. Real answers require
+  `AI_API_KEY` on the server; missing/failed providers show the honest safe
+  error message from the API (never fabricated answers).
 - **"Latest Pending Requests"** cards are wired to
   `GET /api/v1/donations/public` (first 3, newest first) — the export shows
   static example cards, real data replaces them (loading/error/empty states
