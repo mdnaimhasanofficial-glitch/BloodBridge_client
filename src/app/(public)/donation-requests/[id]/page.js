@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatTime } from "@/lib/datetime";
 import { useAuth } from "@/context/AuthContext";
 import PrivateRoute from "@/components/guards/PrivateRoute";
+import ConfirmDialog from "@/components/ConfirmDialog";
 import StatusBadge from "@/components/StatusBadge";
 import ErrorState from "@/components/ErrorState";
 import LoadingState from "@/components/LoadingState";
@@ -63,6 +65,8 @@ function DetailsContent() {
   const [confirming, setConfirming] = useState(false);
   const [confirmError, setConfirmError] = useState("");
   const [justConfirmed, setJustConfirmed] = useState(false);
+  const [pendingStatus, setPendingStatus] = useState(null); // "done" | "canceled"
+  const [updatingStatus, setUpdatingStatus] = useState(false);
 
   const load = useCallback(async () => {
     setState("loading");
@@ -101,6 +105,30 @@ function DetailsContent() {
     }
   };
 
+  const handleStatusUpdate = async () => {
+    if (!pendingStatus) return;
+    setUpdatingStatus(true);
+    try {
+      await apiFetch(`/api/v1/donations/${id}/status`, {
+        method: "PATCH",
+        body: { status: pendingStatus },
+      });
+      toast.success(
+        pendingStatus === "done"
+          ? "Donation request marked as done."
+          : "Donation request canceled."
+      );
+      setPendingStatus(null);
+      await load();
+    } catch (error) {
+      toast.error(error.message);
+      setPendingStatus(null);
+      if (error.status === 409) await load();
+    } finally {
+      setUpdatingStatus(false);
+    }
+  };
+
   if (state === "loading") return <LoadingState label="Loading request…" />;
 
   if (state === "error") {
@@ -120,6 +148,9 @@ function DetailsContent() {
     user?.id != null &&
     String(request.donorId) === String(user.id);
   const canDonate = request.status === "pending" && !isOwn;
+  const canUpdateStatus =
+    request.status === "inprogress" &&
+    (donorIsMe || user.role === "admin" || user.role === "volunteer");
   const showConfirmBanner =
     request.status === "inprogress" && (justConfirmed || donorIsMe);
 
@@ -177,6 +208,26 @@ function DetailsContent() {
                 <MaterialIcon name="volunteer_activism" className="text-title-md" />
                 <span>Donate</span>
               </button>
+            )}
+            {canUpdateStatus && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPendingStatus("done")}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-success-container px-gutter-lg py-3.5 font-label text-label-lg text-on-success-container shadow-sm transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-success"
+                >
+                  <MaterialIcon name="check_circle" className="text-body-lg" />
+                  <span>Mark as Done</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPendingStatus("canceled")}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger-container px-gutter-lg py-3.5 font-label text-label-lg text-on-danger-container shadow-sm transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
+                >
+                  <MaterialIcon name="cancel" className="text-body-lg" />
+                  <span>Cancel Request</span>
+                </button>
+              </>
             )}
             {isOwn && request.status === "pending" && (
               <span className="inline-flex items-center justify-center gap-2 rounded-lg border border-outline bg-surface-container px-gutter-lg py-3.5 font-label text-label-lg text-secondary-text">
@@ -412,6 +463,28 @@ function DetailsContent() {
           </div>
         </div>
       )}
+
+      {/* ---------- Status confirmation (assigned donor / staff) ---------- */}
+      <ConfirmDialog
+        open={pendingStatus != null}
+        onOpenChange={(open) => {
+          if (!open && !updatingStatus) setPendingStatus(null);
+        }}
+        title={
+          pendingStatus === "done"
+            ? "Mark this donation as done?"
+            : "Cancel this donation request?"
+        }
+        description={
+          pendingStatus === "done"
+            ? `${request.recipientName}'s request will be marked as done. This cannot be undone.`
+            : `${request.recipientName}'s request will be marked as canceled. This cannot be undone.`
+        }
+        confirmLabel={pendingStatus === "done" ? "Mark Done" : "Cancel Request"}
+        danger={pendingStatus === "canceled"}
+        loading={updatingStatus}
+        onConfirm={handleStatusUpdate}
+      />
     </section>
   );
 }

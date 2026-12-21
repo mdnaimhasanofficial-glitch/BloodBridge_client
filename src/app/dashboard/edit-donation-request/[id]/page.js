@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { apiFetch } from "@/lib/api";
+import { useAuth } from "@/context/AuthContext";
 import DonationRequestForm from "@/components/dashboard/DonationRequestForm";
 import ErrorState from "@/components/ErrorState";
 import LoadingState from "@/components/LoadingState";
@@ -29,6 +30,7 @@ const STATUS_NOTES = {
 export default function EditDonationRequestPage() {
   const { id } = useParams();
   const router = useRouter();
+  const { user } = useAuth();
 
   const [request, setRequest] = useState(null);
   const [state, setState] = useState("loading"); // loading | ready | error
@@ -99,6 +101,47 @@ export default function EditDonationRequestPage() {
         message={errorMessage}
         onRetry={load}
       />
+    );
+  }
+
+  // Ownership mirrors the backend rule: only the requester or an admin may
+  // edit a pending request. A direct URL to someone else's request shows a
+  // locked notice instead of a form that would fail with 403.
+  const isOwner =
+    request.requesterId != null &&
+    user?.id != null &&
+    String(request.requesterId) === String(user.id);
+  if (!isOwner && user?.role !== "admin") {
+    return (
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-gutter-lg">
+        {header}
+        <section className="flex flex-col items-center gap-gutter-md rounded-card border border-outline bg-surface p-gutter-xl text-center shadow-sm">
+          <span className="flex size-16 items-center justify-center rounded-full bg-surface-container">
+            <MaterialIcon name="lock" className="text-3xl text-secondary-text" />
+          </span>
+          <h2 className="font-headline text-title-lg text-on-surface">
+            You can&apos;t edit this request
+          </h2>
+          <p className="max-w-md font-body text-body-sm text-secondary-text">
+            Only the requester or an administrator can edit a pending donation
+            request.
+          </p>
+          <div className="flex flex-wrap justify-center gap-gutter-sm">
+            <Link
+              href={`/donation-requests/${id}`}
+              className="rounded-lg border border-outline-strong bg-surface px-gutter-lg py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-container"
+            >
+              View Details
+            </Link>
+            <Link
+              href="/dashboard/my-donation-requests"
+              className="rounded-lg bg-primary px-gutter-lg py-2.5 font-label text-label-lg text-on-primary hover:opacity-95"
+            >
+              Back to My Requests
+            </Link>
+          </div>
+        </section>
+      </div>
     );
   }
 

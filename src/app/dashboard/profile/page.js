@@ -157,7 +157,7 @@ export default function ProfilePage() {
       <span className="font-body text-body-sm text-danger">{fieldErrors[name]}</span>
     ) : null;
 
-  const avatarSrc = avatar.preview || user.image;
+  const avatarSrc = avatar.preview || avatar.url || user.image;
   const roleLabel = capitalize(user.role);
 
   const detailRow = (label, value) => (

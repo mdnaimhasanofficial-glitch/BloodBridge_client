@@ -112,7 +112,9 @@ export default function DonorHome() {
             </Link>
           </div>
 
-          <RequestsTable requests={requests} onChanged={load} />
+          {/* Own requests: the requester cannot accept/update their own request
+              (backend 403), so Done/Cancel are reserved for staff tables. */}
+          <RequestsTable requests={requests} onChanged={load} canStatus={false} />
         </section>
       )}
     </>

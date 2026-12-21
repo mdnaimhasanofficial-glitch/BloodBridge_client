@@ -44,8 +44,9 @@ export default function PrivateRoute({ children, roles }) {
           <MaterialIcon name="block" className="mb-4 text-4xl text-danger" />
           <h1 className="mb-2 text-title-lg font-semibold text-foreground">Account Blocked</h1>
           <p className="mb-6 text-body-sm text-secondary-text">
-            Your account has been blocked, so you cannot create or manage donation
-            requests. Contact support if you believe this is a mistake.
+            Your account has been blocked, so the dashboard, request actions,
+            and other protected BloodBridge features are unavailable. Contact
+            support if you believe this is a mistake.
           </p>
           <Link href="/" className="btn-primary">
             Back to Home

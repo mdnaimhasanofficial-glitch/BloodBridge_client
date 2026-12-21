@@ -150,10 +150,10 @@ export default function RegisterPage() {
           {/* Avatar upload */}
           <div className="flex flex-col gap-gutter-md border-b border-outline pb-gutter-lg sm:flex-row sm:items-center">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-outline-strong bg-surface-container text-secondary-text">
-              {avatar.preview ? (
+              {avatar.preview || avatar.url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={avatar.preview}
+                  src={avatar.preview || avatar.url}
                   alt="Selected avatar preview"
                   className="h-full w-full object-cover"
                 />

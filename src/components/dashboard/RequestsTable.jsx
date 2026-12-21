@@ -15,7 +15,9 @@ import MaterialIcon from "@/components/MaterialIcon";
  * permission props).
  *
  * Rules (assignment + backend):
- *  - Done / Cancel only while status is inprogress
+ *  - Done / Cancel only while status is inprogress, and only where the
+ *    backend allows PATCH /donations/:id/status (assigned donor, admin,
+ *    volunteer) — own-request lists pass canStatus={false}
  *  - Accept (admin/volunteer all-requests page) only while pending —
  *    POST /donations/:id/accept
  *  - Edit only while pending (the API 409s edits after acceptance —
@@ -26,7 +28,7 @@ import MaterialIcon from "@/components/MaterialIcon";
 export default function RequestsTable({
   requests,
   onChanged,
-  canStatus = true,
+  canStatus = false,
   canEdit = true,
   canDelete = true,
   canAccept = false,

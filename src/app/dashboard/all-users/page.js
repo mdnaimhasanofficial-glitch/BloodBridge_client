@@ -153,8 +153,8 @@ function AllUsers() {
     const name = target.name;
     if (key === "volunteer") return { title: `Make ${name} a Volunteer?`, description: "Volunteers can manage donation requests alongside admins." };
     if (key === "admin") return { title: `Make ${name} an Admin?`, description: "Admins can manage users, roles, and every donation request." };
-    if (key === "block") return { title: `Block ${name}?`, description: "Blocked accounts cannot sign in or use BloodBridge until unblocked." };
-    return { title: `Unblock ${name}?`, description: "The account will be able to sign in and use BloodBridge again." };
+    if (key === "block") return { title: `Block ${name}?`, description: "Blocked accounts cannot use protected BloodBridge features or dashboard actions. They can sign in, but will see an account-blocked screen until unblocked." };
+    return { title: `Unblock ${name}?`, description: "The account will regain access to the dashboard and protected BloodBridge features." };
   };
 
   const filtering = status !== "all";

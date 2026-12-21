@@ -185,7 +185,9 @@ export default function MyDonationRequestsPage() {
 
         {state === "ready" && visible.length > 0 && (
           <>
-            <RequestsTable requests={visible} onChanged={load} />
+            {/* Own requests: the requester cannot accept/update their own request
+                (backend 403), so Done/Cancel are reserved for staff tables. */}
+            <RequestsTable requests={visible} onChanged={load} canStatus={false} />
             <Pagination
               page={meta.page}
               totalPages={meta.totalPages}
