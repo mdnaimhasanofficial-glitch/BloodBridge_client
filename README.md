@@ -28,14 +28,15 @@ CSS, shadcn/ui, and Better Auth against the real BloodBridge REST API.
   district → upazila cascade plus server field-error mapping. Editing locks once
   a request leaves `pending`.
 - **Admin & volunteer dashboards** — role-specific overview homes with platform
-  stats and activity feeds.
+  stats and activity feeds, plus user management, donation-request moderation,
+  and volunteer request actions.
+- **Funding** — `/funding` starts a real Stripe Checkout session through
+  `POST /api/v1/funding/create-session` and lists the signed-in user's funding
+  history from `GET /api/v1/funding?page=&limit=`. Success/cancel pages only
+  reflect the redirect; final status is confirmed server-side by the Stripe
+  webhook.
 - **Responsive layout** — mobile drawer navigation, responsive grids, and
   horizontally scrollable tables across phone, tablet, and desktop.
-
-### Not yet implemented
-
-- Funding flow (`/funding` + Stripe success/cancel pages; the logged-in header
-  already links to `/funding` per assignment §5, awaiting its backend module)
 
 ## Technologies
 
@@ -55,8 +56,9 @@ Create `.env.local` (gitignored) — frontend-only `NEXT_PUBLIC_*` values:
 # Base URL of the BloodBridge backend (required)
 NEXT_PUBLIC_API_URL=http://localhost:5000
 
-# Optional: ImageBB public key for the register-page avatar upload.
-# Leave empty to fall back to an image-URL field.
+# Optional: ImageBB public key for register/profile avatar uploads.
+# When unset, the avatar picker shows an "unavailable" notice and no upload is
+# attempted (there is no image-URL fallback field).
 NEXT_PUBLIC_IMGBB_KEY=
 
 # Optional: public site origin for canonical URLs, sitemap, robots and OG.

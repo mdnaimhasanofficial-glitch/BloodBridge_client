@@ -142,6 +142,12 @@ decision. G-numbers follow
 - **Own-request state:** the backend 403s self-accept, so the Donate button
   is replaced with a composed "You created this request" note (no exported
   frame — tokens only).
+- **Status controls:** while `inprogress`, the assigned donor, an admin, or a
+  volunteer can Mark as Done / Cancel Request from this page (each asks for
+  confirmation and calls `PATCH /donations/:id/status`). Other viewers see the
+  status pill only. Requester-owned lists pass `canStatus={false}` to
+  `RequestsTable` because the backend 403s a requester updating their own
+  request; the donor's own request instead shows "You created this request".
 - **Confirmed banner** shows only when the current user is the assigned
   donor (or just confirmed); other viewers rely on the status pill.
 - Status pill uses the shared `StatusBadge` with the export's label
@@ -196,6 +202,13 @@ decision. G-numbers follow
   foundation pieces until this page.
 - Edit remains pending-only (backend 409 per Q4) even though this export
   shows Edit on an in-progress row.
+- **Done/Cancel hidden on own requests.** The assignment's table includes
+  Done/Cancel actions and the export shows them on an in-progress row, but
+  the backend only allows the assigned donor/admin/volunteer to change status
+  and 403s the requester (who cannot accept their own request). The shared
+  `RequestsTable` therefore defaults `canStatus` to `false`; own-request views
+  (Donor Home, My Donation Requests) keep Edit/Delete/View only, while the
+  staff All Donation Requests page opts in.
 
 ## Create Donation Request (screen 9) notes
 
