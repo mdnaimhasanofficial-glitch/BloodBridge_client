@@ -344,8 +344,8 @@ function DetailsContent() {
                 <h3 className="font-headline text-title-md">Donor Eligibility</h3>
               </div>
               <p className="font-body text-body-sm text-on-tertiary-container">
-                Confirming this donation reserves the slot and notifies the
-                hospital coordinator immediately.
+                Confirming this donation reserves the slot and assigns you as
+                the donor for this request.
               </p>
             </div>
           </aside>
@@ -362,8 +362,8 @@ function DetailsContent() {
               <div>
                 <p className="font-headline text-title-md">Donation Confirmed</p>
                 <p className="font-body text-body-sm">
-                  Thank you, {user.name}. The requester and hospital coordinator
-                  have been notified.
+                  Thank you, {user.name}. You are now assigned as the donor for
+                  this request.
                 </p>
               </div>
             </div>

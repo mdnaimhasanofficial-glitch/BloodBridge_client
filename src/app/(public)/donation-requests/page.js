@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatTime } from "@/lib/datetime";
@@ -37,8 +37,10 @@ function DonationRequestsPage({ initialGroup = "all" }) {
   const [state, setState] = useState("loading"); // loading | ready | error
   const [errorMessage, setErrorMessage] = useState("");
   const [selected, setSelected] = useState(null); // request shown in modal
+  const requestIdRef = useRef(0);
 
   const load = useCallback(async (bloodGroup, district) => {
+    const requestId = ++requestIdRef.current;
     setState("loading");
     const params = new URLSearchParams();
     if (bloodGroup !== "all") params.set("bloodGroup", bloodGroup);
@@ -49,9 +51,11 @@ function DonationRequestsPage({ initialGroup = "all" }) {
         `/api/v1/donations/public${qs ? `?${qs}` : ""}`,
         { auth: false }
       );
+      if (requestId !== requestIdRef.current) return;
       setItems(data?.items || []);
       setState("ready");
     } catch (error) {
+      if (requestId !== requestIdRef.current) return;
       setErrorMessage(error.message);
       setState("error");
     }

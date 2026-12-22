@@ -1,5 +1,7 @@
 import { createAuthClient } from "better-auth/react";
 
+import { API_BASE_URL } from "@/lib/api-url";
+
 /**
  * Better Auth React client — owns sign-up / sign-in / sign-out / session
  * cookies (AUTHENTICATION_FLOW.md). All requests carry the httpOnly session
@@ -9,7 +11,7 @@ import { createAuthClient } from "better-auth/react";
  * The Bearer JWT for /api/v1 lives separately in lib/api.js (memory only).
  */
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000",
+  baseURL: API_BASE_URL,
   fetchOptions: {
     credentials: "include",
   },

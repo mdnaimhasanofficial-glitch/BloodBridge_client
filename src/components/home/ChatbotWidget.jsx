@@ -12,10 +12,10 @@ import MaterialIcon from "@/components/MaterialIcon";
  * (no conversation history is documented or stored server-side).
  */
 const SUGGESTIONS = [
+  "How do I create a blood donation request?",
+  "How do I search for blood donors?",
   "Who can donate blood?",
   "How should I prepare for blood donation?",
-  "What happens during donation?",
-  "What should I do after donating blood?",
 ];
 
 const MAX_MESSAGE_LENGTH = 500;
@@ -156,8 +156,8 @@ export default function ChatbotWidget() {
           className="flex max-h-72 flex-col gap-gutter-sm overflow-y-auto bg-surface-ivory p-gutter-md"
         >
           <div className="max-w-[90%] self-start rounded-lg border border-outline bg-surface p-3 text-body-sm text-on-surface">
-            Hello! I am the BloodBridge Assistant. Ask me about eligibility,
-            preparation, or what to expect during your donation.
+            Hello! I am the BloodBridge Assistant. Ask me how to use BloodBridge
+            or about blood donation.
           </div>
 
           {messages.map((entry) => {

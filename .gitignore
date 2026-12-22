@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Keep the documented example file tracked so deployments know required keys.
+!.env.example
 
 # vercel
 .vercel

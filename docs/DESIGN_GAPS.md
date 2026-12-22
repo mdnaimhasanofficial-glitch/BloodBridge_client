@@ -53,10 +53,22 @@ decision. G-numbers follow
   `GET /api/v1/donations/public` (first 3, newest first) — the export shows
   static example cards, real data replaces them (loading/error/empty states
   in place; designed error state until backend Phase 4 ships).
-- **Hero / availability / impact statistics** (14,820 donors, 384 per group,
-  98.4%, etc.) are design content — **no endpoint exists for them** anywhere
-  in `API_ENDPOINTS.md`. Kept verbatim from the export; flag if live figures
-  are wanted later.
+- **Hero / availability / impact statistics** are live from
+  `GET /api/v1/stats/public` (aggregate counts only, no PII): hero cards
+  (Verified Donors = active donors/volunteers; Lives Supported = `done`
+  requests; Active Requests = pending + inprogress), the Live Network Pulse
+  (pending requests), all 8 blood-group donor counts, and the impact cards
+  (completion rate, total requests, districts with active donors). One shared
+  client poller refreshes every 15 seconds and on tab visibility/focus, with
+  `—` placeholders while loading. The export's hardcoded figures (14,820,
+  384, 98.4%, etc.) are no longer shipped.
+- **Contact card email** displays the real coordinator mailbox
+  `mdnaimhasan.official@gmail.com`; the form posts to `POST /api/v1/contact`,
+  which stores the message and emails the coordinator via SMTP when
+  credentials are configured on the server.
+- **Login left-panel figures** ("Verified Donors", "Districts Active") use
+  the same live `/api/v1/stats/public` data instead of the export's hardcoded
+  14,820 / 64.
 - **Hero controls:** the primary CTA is "Become a Donor" → `/register`
   (export "Join as a donor") and the secondary CTA is "Search Donors" →
   `/search` per assignment §5 (the export's secondary button was labelled
@@ -149,7 +161,9 @@ decision. G-numbers follow
   `RequestsTable` because the backend 403s a requester updating their own
   request; the donor's own request instead shows "You created this request".
 - **Confirmed banner** shows only when the current user is the assigned
-  donor (or just confirmed); other viewers rely on the status pill.
+  donor (or just confirmed); other viewers rely on the status pill. The
+  eligibility and confirmation copy say the donor is assigned/reserved rather
+  than claiming notifications were sent — no notification system exists (G8).
 - Status pill uses the shared `StatusBadge` with the export's label
   "Pending Match" while pending (label prop override).
 

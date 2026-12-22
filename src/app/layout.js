@@ -27,12 +27,24 @@ export const metadata = {
     siteName: "BloodBridge",
     type: "website",
   },
+  // Stop iOS Safari from auto-linking the phone number / email on the contact
+  // section before hydration, which would change the SSR markup.
+  other: {
+    "format-detection": "telephone=no, date=no, email=no, address=no",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
-      <body>
+    // Browser extensions, translators and iOS data detectors may add
+    // attributes to <html>/<body> before React hydrates. Suppression here is
+    // one level deep only — real mismatches inside the app still surface.
+    <html
+      lang="en"
+      className={`${inter.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
         {/* Material Symbols Outlined — the icon set used by the design export.
             React 19 hoists this <link> into <head> automatically. */}
         <link

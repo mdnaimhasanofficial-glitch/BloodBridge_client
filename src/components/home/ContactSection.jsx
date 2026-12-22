@@ -79,10 +79,10 @@ export default function ContactSection() {
                   Coordinator Support
                 </p>
                 <p className="font-body text-body-md text-on-surface">
-                  support@bloodbridge.org
+                  mdnaimhasan.official@gmail.com
                 </p>
                 <p className="mt-0.5 font-body text-body-sm text-secondary-text">
-                  Average response under 15 minutes
+                  Messages are sent directly to our coordinator
                 </p>
               </div>
             </div>

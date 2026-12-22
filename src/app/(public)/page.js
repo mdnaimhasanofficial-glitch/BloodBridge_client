@@ -4,6 +4,13 @@ import Link from "next/link";
 import ChatbotWidget from "@/components/home/ChatbotWidget";
 import ContactSection from "@/components/home/ContactSection";
 import LatestRequests from "@/components/home/LatestRequests";
+import {
+  BloodAvailability,
+  CommunityStats,
+  HomeStatsProvider,
+  ImpactStats,
+  LivePulse,
+} from "@/components/home/HomeStats";
 import MaterialIcon from "@/components/MaterialIcon";
 import heroImage from "../../../public/hero-donor.webp";
 import editorialImage from "../../../public/editorial-community.webp";
@@ -11,10 +18,7 @@ import editorialImage from "../../../public/editorial-community.webp";
 /**
  * Homepage — rebuilt section-by-section from the Stitch export
  * (bloodbridge_homepage/code.html). Interactive parts (latest requests,
- * contact form, chatbot) are client components wired to real APIs.
- *
- * NOTE: hero/availability/impact statistics are design content from the
- * export — there is no backend endpoint for them (see docs/DESIGN_GAPS.md).
+ * contact form, chatbot) and all statistics are wired to real APIs.
  */
 
 export const metadata = {
@@ -32,21 +36,9 @@ export const metadata = {
   },
 };
 
-/** Live availability cards (export content, links to the requests page). */
-const AVAILABILITY = [
-  { group: "A+", count: 384, dot: "bg-success", label: "Active donors" },
-  { group: "A-", count: 92, dot: "bg-warning", label: "Active donors" },
-  { group: "B+", count: 418, dot: "bg-success", label: "Active donors" },
-  { group: "B-", count: 76, dot: "bg-warning", label: "Active donors" },
-  { group: "AB+", count: 164, dot: "bg-success", label: "Active donors" },
-  { group: "AB-", count: 39, dot: "bg-danger", label: "Urgent need" },
-  { group: "O+", count: 512, dot: "bg-success", label: "Active donors" },
-  { group: "O-", count: 48, dot: "bg-danger", label: "Universal donor" },
-];
-
 export default function HomePage() {
   return (
-    <>
+    <HomeStatsProvider>
       {/* ============================= Hero ============================= */}
       <section className="border-b border-outline py-section-sm lg:py-section-lg">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-gutter-xl px-gutter-md sm:px-gutter-lg lg:grid-cols-12 lg:px-gutter-xl">
@@ -88,21 +80,8 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Community Statistics */}
-            <div className="grid grid-cols-3 gap-gutter-md border-t border-outline pt-gutter-lg">
-              <div>
-                <p className="font-stat text-title-lg tabular-nums text-on-surface">14,820</p>
-                <p className="font-body text-body-sm text-secondary-text">Verified Donors</p>
-              </div>
-              <div>
-                <p className="font-stat text-title-lg tabular-nums text-on-surface">3,490</p>
-                <p className="font-body text-body-sm text-secondary-text">Lives Supported</p>
-              </div>
-              <div>
-                <p className="font-stat text-title-lg tabular-nums text-tertiary">18 min</p>
-                <p className="font-body text-body-sm text-secondary-text">Avg. Match Time</p>
-              </div>
-            </div>
+            {/* Community Statistics — live GET /api/v1/stats/public */}
+            <CommunityStats />
           </div>
 
           {/* Hero visual with burgundy overlay */}
@@ -122,7 +101,7 @@ export default function HomePage() {
                 <div>
                   <p className="font-label text-label-md text-on-primary">Live Network Pulse</p>
                   <p className="font-headline text-title-lg text-on-primary">
-                    42 urgent matches fulfilled today
+                    <LivePulse />
                   </p>
                 </div>
                 <Link
@@ -139,57 +118,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= Blood Group Availability ================= */}
-      <section
-        id="blood-availability"
-        className="border-b border-outline bg-surface py-section-sm lg:py-section-lg"
-      >
-        <div className="mx-auto max-w-7xl px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
-          <div className="mb-gutter-xl flex flex-col justify-between gap-gutter-md md:flex-row md:items-end">
-            <div>
-              <h2 className="mb-gutter-sm font-headline text-headline-lg-mobile text-on-surface lg:text-headline-lg">
-                Live Blood Group Availability
-              </h2>
-              <p className="max-w-prose font-body text-body-md text-secondary-text">
-                Real-time donor readiness across 64 districts. Select a blood
-                group to view matching requests or register as a donor.
-              </p>
-            </div>
-            <Link
-              href="/donation-requests"
-              className="inline-flex shrink-0 items-center gap-1 font-label text-label-lg text-primary hover:underline"
-            >
-              <span>Browse pending requests</span>
-              <MaterialIcon name="chevron_right" className="text-body-md" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-gutter-md sm:grid-cols-4 lg:grid-cols-8">
-            {AVAILABILITY.map((entry) => (
-              <Link
-                key={entry.group}
-                href={`/donation-requests?group=${encodeURIComponent(entry.group)}`}
-                className="flex flex-col gap-gutter-sm rounded-card border border-outline bg-surface-ivory p-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center justify-center rounded-md bg-primary px-2.5 py-1 font-headline text-title-md tabular-nums text-on-primary">
-                    {entry.group}
-                  </span>
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${entry.dot}`}
-                    aria-label={`${entry.group} availability`}
-                  />
-                </div>
-                <div>
-                  <p className="font-stat text-title-lg tabular-nums text-on-surface">
-                    {entry.count}
-                  </p>
-                  <p className="font-body text-body-sm text-secondary-text">{entry.label}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BloodAvailability />
 
       {/* ======================= Featured Section ======================= */}
       <section className="border-b border-outline py-section-sm lg:py-section-lg">
@@ -362,32 +291,7 @@ export default function HomePage() {
               coordination.
             </p>
 
-            <div className="grid grid-cols-1 gap-gutter-md pt-gutter-sm sm:grid-cols-3">
-              <div className="rounded-card border border-outline bg-surface p-gutter-lg">
-                <p className="font-stat text-stat-lg-mobile tabular-nums text-primary lg:text-stat-lg">
-                  98.4%
-                </p>
-                <p className="mt-1 font-body text-body-sm text-secondary-text">
-                  Request response rate within 1 hour
-                </p>
-              </div>
-              <div className="rounded-card border border-outline bg-surface p-gutter-lg">
-                <p className="font-stat text-stat-lg-mobile tabular-nums text-tertiary lg:text-stat-lg">
-                  120+
-                </p>
-                <p className="mt-1 text-balance font-body text-body-sm text-secondary-text">
-                  Partner hospitals &amp; blood banks
-                </p>
-              </div>
-              <div className="rounded-card border border-outline bg-surface p-gutter-lg">
-                <p className="font-stat text-stat-lg-mobile tabular-nums text-on-surface lg:text-stat-lg">
-                  64
-                </p>
-                <p className="mt-1 font-body text-body-sm text-secondary-text">
-                  Districts connected nationwide
-                </p>
-              </div>
-            </div>
+            <ImpactStats />
           </div>
         </div>
       </section>
@@ -400,6 +304,6 @@ export default function HomePage() {
 
       {/* ================= Chatbot widget (homepage only) ================= */}
       <ChatbotWidget />
-    </>
+    </HomeStatsProvider>
   );
 }

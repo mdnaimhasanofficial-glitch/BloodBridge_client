@@ -50,10 +50,11 @@ CSS, shadcn/ui, and Better Auth against the real BloodBridge REST API.
 
 ## Environment variables
 
-Create `.env.local` (gitignored) — frontend-only `NEXT_PUBLIC_*` values:
+Create `.env.local` (gitignored) from `.env.example` — frontend-only `NEXT_PUBLIC_*` values:
 
 ```bash
-# Base URL of the BloodBridge backend (required)
+# Base URL of the BloodBridge backend (required; no /api/v1 suffix).
+# Production builds fail fast if this is missing/invalid/non-HTTPS (or localhost on Vercel).
 NEXT_PUBLIC_API_URL=http://localhost:5000
 
 # Optional: ImageBB public key for register/profile avatar uploads.
@@ -62,7 +63,8 @@ NEXT_PUBLIC_API_URL=http://localhost:5000
 NEXT_PUBLIC_IMGBB_KEY=
 
 # Optional: public site origin for canonical URLs, sitemap, robots and OG.
-# Defaults to http://localhost:3000 when unset.
+# Defaults to http://localhost:3000 locally; Vercel deployment URL is used as a
+# fallback on Vercel. Set explicitly for custom domains.
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
@@ -90,18 +92,26 @@ The project is Vercel-ready — a standard Next.js build with no custom
 deployment config required:
 
 1. Import this repository in Vercel (framework preset: **Next.js**, auto-detected).
-2. Set `NEXT_PUBLIC_API_URL` (required), `NEXT_PUBLIC_SITE_URL` (your deployed
-   frontend origin, used by canonical/sitemap/robots) and optionally
-   `NEXT_PUBLIC_IMGBB_KEY` under **Project → Environment Variables** — point the
-   API URL at the deployed backend origin.
-3. Deploy.
+2. Set `NEXT_PUBLIC_API_URL` (required, backend origin with `https://`, no
+   `/api/v1` suffix), `NEXT_PUBLIC_SITE_URL` (your deployed frontend origin for
+   canonical/sitemap/robots) and optionally `NEXT_PUBLIC_IMGBB_KEY` under
+   **Project → Environment Variables**. Changes to `NEXT_PUBLIC_*` require a
+   redeploy.
+3. Deploy. Production builds fail fast if `NEXT_PUBLIC_API_URL` is missing,
+   malformed, non-HTTPS, or points to localhost on Vercel.
 
 **Live URL (placeholder):** `https://<your-app-name>.vercel.app`
 _(replace with the actual URL after the first deployment — none is configured yet.)_
 
+Node.js **22 or newer** is required (`engines` in `package.json`). A complete
+deployment, domain, rollback, and post-deploy checklist for the backend +
+frontend + Atlas is in
+[`BloodBridge_Server/docs/DEPLOYMENT_GUIDE.md`](../BloodBridge_Server/docs/DEPLOYMENT_GUIDE.md).
+
 Cross-origin note: the frontend calls the backend with `credentials: "include"`,
 so the deployed backend must allow the Vercel origin in its CORS configuration
-and issue `Secure; SameSite=None` session cookies.
+(exact `CLIENT_URL`) and, in production, issues `HttpOnly; Secure;
+SameSite=None` Better Auth session cookies.
 
 ## Documentation
 

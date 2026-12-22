@@ -1,3 +1,5 @@
+import { API_BASE_URL as API_URL } from "@/lib/api-url";
+
 /**
  * One fetch helper for every custom /api/v1 endpoint.
  *
@@ -11,8 +13,6 @@
  *     (never localStorage/sessionStorage), and refreshed once on 401
  *     (TTL is 1 hour).
  */
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 // In-memory token — module variable, cleared on sign-out.
 let token = null;

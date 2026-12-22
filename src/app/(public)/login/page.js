@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { useAuth } from "@/context/AuthContext";
 import Logo from "@/components/Logo";
 import MaterialIcon from "@/components/MaterialIcon";
+import { HomeStatsProvider, LoginStats } from "@/components/home/HomeStats";
 import loginImage from "../../../../public/login-donation.webp";
 
 /**
@@ -84,6 +85,7 @@ export default function LoginPage() {
     "w-full rounded-lg border border-outline-strong bg-surface pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-secondary-text focus:border-primary focus:ring-1 focus:ring-primary";
 
   return (
+    <HomeStatsProvider>
     <div className="grid grid-cols-1 lg:min-h-[calc(100vh-5rem)] lg:grid-cols-12">
       {/* ---------- Left editorial visual panel ---------- */}
       <section className="relative flex min-h-[340px] flex-col justify-between overflow-hidden bg-primary p-gutter-lg text-on-primary sm:p-gutter-xl lg:col-span-6 lg:min-h-[calc(100vh-5rem)] lg:p-section-sm">
@@ -135,9 +137,7 @@ export default function LoginPage() {
         </div>
 
         <div className="relative z-10 flex items-center gap-gutter-lg border-t border-on-primary/20 pt-gutter-md text-body-sm text-primary-container">
-          <span>14,820+ Verified Donors</span>
-          <span>·</span>
-          <span>64 Districts Active</span>
+          <LoginStats />
         </div>
       </section>
 
@@ -260,5 +260,6 @@ export default function LoginPage() {
         </div>
       </section>
     </div>
+    </HomeStatsProvider>
   );
 }
