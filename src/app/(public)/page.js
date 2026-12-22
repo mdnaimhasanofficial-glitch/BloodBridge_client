@@ -275,7 +275,7 @@ export default function HomePage() {
                 src={editorialImage}
                 alt="A nurse drawing blood from a donor at a community blood drive"
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="h-[360px] w-full object-cover"
+                className="h-90 w-full object-cover"
               />
             </div>
           </div>
