@@ -5,6 +5,47 @@ import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE_URL } from "@/lib/site";
 
+const extensionAttributeCleanupScript = `
+(function () {
+  var attributes = ["bis_skin_checked", "bis_register"];
+  var selector = attributes.map(function (name) { return "[" + name + "]"; }).join(",");
+  function strip(element) {
+    if (!element || typeof element.hasAttribute !== "function") return;
+    for (var i = 0; i < attributes.length; i++) {
+      if (element.hasAttribute(attributes[i])) element.removeAttribute(attributes[i]);
+    }
+  }
+  function stripTree(root) {
+    strip(root);
+    if (!root || typeof root.querySelectorAll !== "function") return;
+    var nodes = root.querySelectorAll(selector);
+    for (var i = 0; i < nodes.length; i++) strip(nodes[i]);
+  }
+  stripTree(document.documentElement);
+  var observer = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var mutation = mutations[i];
+      if (mutation.type === "attributes") strip(mutation.target);
+      else if (mutation.type === "childList") {
+        for (var j = 0; j < mutation.addedNodes.length; j++) stripTree(mutation.addedNodes[j]);
+      }
+    }
+  });
+  observer.observe(document.documentElement, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: attributes,
+  });
+  function stop() {
+    stripTree(document.documentElement);
+    observer.disconnect();
+  }
+  if (document.readyState === "complete") setTimeout(stop, 1500);
+  else window.addEventListener("load", function () { setTimeout(stop, 1500); }, { once: true });
+})();
+`;
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -45,6 +86,11 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        {/* Bitdefender TrafficLight adds bis_skin_checked/bis_register to DOM
+            nodes before React hydrates (including Next's hidden metadata
+            boundary). Remove only those known extension attributes early so
+            real app mismatches still surface. */}
+        <script dangerouslySetInnerHTML={{ __html: extensionAttributeCleanupScript }} />
         {/* Material Symbols Outlined — the icon set used by the design export.
             React 19 hoists this <link> into <head> automatically. */}
         <link
